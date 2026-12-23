@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
+import { HashRouter } from 'react-router-dom';
 import { ToastProvider } from './context/ToastContext';
 import { AppProvider } from './context/AppContext';
 import App from './App';
@@ -13,12 +13,12 @@ if (!rootEl) {
 
 createRoot(rootEl).render(
   <StrictMode>
-    <BrowserRouter>
+    <HashRouter>
       <ToastProvider>
         <AppProvider>
           <App />
         </AppProvider>
       </ToastProvider>
-    </BrowserRouter>
+    </HashRouter>
   </StrictMode>
 );
