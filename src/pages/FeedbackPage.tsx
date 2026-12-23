@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  MessageSquareWarning,
   CheckCircle2,
   AlertCircle,
   Send,
@@ -60,60 +59,56 @@ export default function FeedbackPage() {
 
   return (
     <div>
-      {/* Header banner */}
-      <section className="bg-primary text-white py-12 sm:py-16">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      {/* Editorial page header */}
+      <section className="bg-surface border-b border-line py-10 sm:py-12">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Link
             to="/contacts"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-200 hover:text-white mb-4"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-subtle hover:text-primary mb-4"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Повернутися до контактів
           </Link>
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-amber-300">
-              <MessageSquareWarning className="h-6 w-6" />
-            </div>
-            <h1 className="font-heading text-3xl font-extrabold sm:text-4xl">
-              Скарги та пропозиції
-            </h1>
-          </div>
-          <p className="mt-3 max-w-2xl text-sm text-sky-100 sm:text-base leading-relaxed">
-            Ваш зворотний зв’язок допомагає нам працювати чесніше, швидше та краще. Кожне звернення реєструється та розглядається керівництвом фонду.
+          <h1 className="font-heading text-3xl font-extrabold text-ink sm:text-4xl">
+            Скарги та пропозиції
+          </h1>
+          <p className="mt-2.5 max-w-2xl text-sm text-ink-muted sm:text-base leading-relaxed">
+            Ваш зворотний зв’язок допомагає нам працювати чесніше та краще. Кожне звернення реєструється та розглядається керівництвом фонду.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
         {ticketNumber !== null ? (
-          <div className="animate-fade-in-up rounded-3xl border border-emerald-200 bg-white p-8 sm:p-10 shadow-sm text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600">
-              <CheckCircle2 className="h-9 w-9" />
+          <div className="animate-fade-in-up rounded-xl border border-line bg-surface p-8 sm:p-10">
+            <div className="flex items-center gap-2 text-emerald-700 text-xs font-semibold uppercase tracking-wider">
+              <CheckCircle2 className="h-5 w-5" />
+              Зареєстровано
             </div>
-            <h2 className="mt-5 font-heading text-2xl font-extrabold text-slate-900 sm:text-3xl">
+            <h2 className="mt-4 font-heading text-2xl font-extrabold text-ink sm:text-3xl">
               Звернення №{ticketNumber} прийнято
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
               Дякуємо за небайдужість! Ваше повідомлення типу «{type}» передано на розгляд відповідальній особі (демо-режим).
             </p>
             {!anonymous && contact.trim() && (
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-ink-subtle">
                 Відповідь буде надіслано на контакт:{' '}
-                <strong className="text-slate-700">{contact}</strong>
+                <strong className="text-ink">{contact}</strong>
               </p>
             )}
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <div className="mt-7 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white hover:bg-primary-dark cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-light cursor-pointer"
               >
                 <RotateCcw className="h-4 w-4" />
                 Залишити ще одне звернення
               </button>
               <Link
                 to="/"
-                className="inline-flex items-center rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center rounded-lg border border-line-strong bg-surface px-5 py-2.5 text-sm font-medium text-ink hover:bg-surface-muted"
               >
                 На головну
               </Link>
@@ -122,23 +117,23 @@ export default function FeedbackPage() {
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6"
+            className="rounded-xl border border-line bg-surface p-6 sm:p-8 space-y-6"
             noValidate
           >
             <div>
-              <label className="mb-2.5 block text-sm font-semibold text-slate-800">
+              <label className="mb-2.5 block text-sm font-medium text-ink">
                 Тип звернення
               </label>
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {FEEDBACK_TYPES.map((item) => {
                   const selected = type === item;
                   return (
                     <label
                       key={item}
-                      className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-3 text-sm font-medium transition-colors ${
+                      className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3.5 py-2.5 text-sm font-medium transition-colors ${
                         selected
                           ? 'border-primary bg-primary-soft text-primary'
-                          : 'border-slate-200 bg-slate-50/70 text-slate-700 hover:bg-slate-100'
+                          : 'border-line bg-canvas text-ink-muted hover:border-line-strong hover:text-ink'
                       }`}
                     >
                       <input
@@ -147,7 +142,7 @@ export default function FeedbackPage() {
                         value={item}
                         checked={selected}
                         onChange={() => setType(item)}
-                        className="h-4 w-4 border-slate-300 text-primary focus:ring-primary"
+                        className="h-4 w-4 accent-primary"
                       />
                       <span>{item}</span>
                     </label>
@@ -157,8 +152,8 @@ export default function FeedbackPage() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-semibold text-slate-800">
-                Текст звернення <span className="text-red-500">*</span>
+              <label className="mb-1.5 block text-sm font-medium text-ink">
+                Текст звернення <span className="text-red-600">*</span>
               </label>
               <textarea
                 rows={5}
@@ -168,10 +163,10 @@ export default function FeedbackPage() {
                   if (error) setError('');
                 }}
                 placeholder="Детально опишіть ситуацію, вашу пропозицію або побажання..."
-                className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors ${
+                className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-subtle/70 outline-none transition-colors ${
                   error
                     ? 'border-red-400 bg-red-50/40'
-                    : 'border-slate-300 focus:border-primary focus:ring-2 focus:ring-primary/15'
+                    : 'border-line-strong bg-surface focus:border-primary focus:ring-2 focus:ring-primary/10'
                 }`}
               />
               {error && (
@@ -183,40 +178,40 @@ export default function FeedbackPage() {
             </div>
 
             <div className="space-y-3">
-              <label className="flex cursor-pointer items-center gap-2.5 text-sm text-slate-700">
+              <label className="flex cursor-pointer items-center gap-2.5 text-sm text-ink-muted">
                 <input
                   type="checkbox"
                   checked={anonymous}
                   onChange={(e) => setAnonymous(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary"
+                  className="h-4 w-4 rounded border-line-strong accent-primary"
                 />
                 <span>Надіслати звернення анонімно</span>
               </label>
 
               {!anonymous && (
                 <div>
-                  <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                  <label className="mb-1.5 block text-sm font-medium text-ink">
                     Контакт для зворотного зв’язку{' '}
-                    <span className="text-xs font-normal text-slate-400">(необов’язково)</span>
+                    <span className="text-xs font-normal text-ink-subtle">(необов’язково)</span>
                   </label>
                   <input
                     type="text"
                     value={contact}
                     onChange={(e) => setContact(e.target.value)}
                     placeholder="Телефон, email або Telegram"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+                    className="w-full rounded-lg border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink outline-none focus:border-primary focus:ring-2 focus:ring-primary/10"
                   />
                 </div>
               )}
             </div>
 
-            <div className="flex flex-col items-stretch justify-between gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center">
-              <p className="text-xs text-slate-500">
+            <div className="flex flex-col items-stretch justify-between gap-3 border-t border-line pt-5 sm:flex-row sm:items-center">
+              <p className="text-xs text-ink-subtle">
                 Усі звернення фіксуються в журналі внутрішнього контролю.
               </p>
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-7 py-3 text-sm font-bold text-white shadow-sm hover:bg-accent-hover transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover transition-colors cursor-pointer"
               >
                 <Send className="h-4 w-4" />
                 Відправити звернення

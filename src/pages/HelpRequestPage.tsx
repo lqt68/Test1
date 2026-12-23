@@ -2,10 +2,6 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   CheckCircle2,
-  User,
-  MapPin,
-  PackageOpen,
-  ShieldCheck,
   AlertCircle,
   ArrowRight,
   Send,
@@ -47,6 +43,11 @@ const INITIAL_FORM: HelpRequestFormData = {
   additionalInfo: '',
   consent: false,
 };
+
+const inputBase =
+  'w-full rounded-lg border px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-subtle/70 outline-none transition-colors';
+const inputOk = 'border-line-strong bg-surface focus:border-primary focus:ring-2 focus:ring-primary/10';
+const inputErr = 'border-red-400 bg-red-50/40 focus:border-red-500';
 
 export default function HelpRequestPage() {
   const [searchParams] = useSearchParams();
@@ -144,47 +145,50 @@ export default function HelpRequestPage() {
 
   if (submittedRequest) {
     return (
-      <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="animate-fade-in-up rounded-3xl border border-emerald-200 bg-white p-8 sm:p-10 shadow-sm text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600">
-            <CheckCircle2 className="h-9 w-9" />
+      <section className="mx-auto max-w-2xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="animate-fade-in-up rounded-xl border border-line bg-surface p-8 sm:p-10">
+          <div className="flex items-center gap-3 text-emerald-700">
+            <CheckCircle2 className="h-6 w-6 shrink-0" />
+            <span className="text-xs font-semibold uppercase tracking-wider">
+              Реєстрація завершена
+            </span>
           </div>
 
-          <h1 className="mt-6 font-heading text-2xl font-extrabold text-slate-900 sm:text-3xl">
-            Заявку успішно надіслано!
+          <h1 className="mt-4 font-heading text-2xl font-extrabold text-ink sm:text-3xl">
+            Заявку успішно надіслано
           </h1>
 
-          <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 text-base font-medium text-emerald-950 leading-relaxed">
+          <div className="mt-5 border-l-2 border-emerald-600 bg-emerald-50/70 px-4 py-3.5 text-sm sm:text-base font-medium text-emerald-950 leading-relaxed">
             Заявка №{submittedRequest.id} отримана організацією. Поточний статус: «Отримано». Сповіщення надіслано операторам.
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-3 rounded-2xl bg-slate-50 p-5 text-left text-sm sm:grid-cols-2">
+          <dl className="mt-6 grid grid-cols-1 gap-4 border-y border-line py-5 text-sm sm:grid-cols-2">
             <div>
-              <p className="text-xs font-medium text-slate-500">Заявник</p>
-              <p className="font-semibold text-slate-900">{submittedRequest.fullName}</p>
+              <dt className="text-xs text-ink-subtle">Заявник</dt>
+              <dd className="mt-0.5 font-semibold text-ink">{submittedRequest.fullName}</dd>
             </div>
             <div>
-              <p className="text-xs font-medium text-slate-500">Телефон</p>
-              <p className="font-semibold text-slate-900">{submittedRequest.phone}</p>
+              <dt className="text-xs text-ink-subtle">Телефон</dt>
+              <dd className="mt-0.5 font-semibold text-ink tabular-nums">{submittedRequest.phone}</dd>
             </div>
             <div>
-              <p className="text-xs font-medium text-slate-500">Локація</p>
-              <p className="font-semibold text-slate-900">
+              <dt className="text-xs text-ink-subtle">Локація</dt>
+              <dd className="mt-0.5 font-semibold text-ink">
                 {submittedRequest.settlement}, {submittedRequest.oblast}
-              </p>
+              </dd>
             </div>
             <div>
-              <p className="text-xs font-medium text-slate-500">Категорії допомоги</p>
-              <p className="font-semibold text-slate-900">
+              <dt className="text-xs text-ink-subtle">Категорії допомоги</dt>
+              <dd className="mt-0.5 font-semibold text-ink">
                 {submittedRequest.categories.join(', ')}
-              </p>
+              </dd>
             </div>
-          </div>
+          </dl>
 
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link
               to="/admin"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white hover:bg-primary-dark transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-light transition-colors"
             >
               Переглянути в Демо адмінки
               <ArrowRight className="h-4 w-4" />
@@ -192,14 +196,14 @@ export default function HelpRequestPage() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface px-5 py-2.5 text-sm font-medium text-ink hover:bg-surface-muted transition-colors cursor-pointer"
             >
               <RotateCcw className="h-4 w-4" />
               Подати ще одну заявку
             </button>
             <Link
               to="/"
-              className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+              className="inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium text-ink-muted hover:text-ink transition-colors"
             >
               На головну
             </Link>
@@ -210,63 +214,56 @@ export default function HelpRequestPage() {
   }
 
   return (
-    <div className="py-10 sm:py-14">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        {/* Page Header */}
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div>
+      {/* Editorial page header */}
+      <section className="bg-surface border-b border-line py-10 sm:py-12">
+        <div className="mx-auto flex max-w-4xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-end sm:px-6 lg:px-8">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-accent">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-subtle">
               Онлайн-звернення
-            </span>
-            <h1 className="mt-1.5 font-heading text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            </p>
+            <h1 className="mt-2 font-heading text-3xl font-extrabold text-ink sm:text-4xl">
               Звернутися за допомогою
             </h1>
-            <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
-              Заповніть форму нижче — усі поля з <span className="text-red-500 font-semibold">*</span> є обов’язковими. Після відправлення заявка одразу потрапляє до демонстраційної адмін-панелі.
+            <p className="mt-2 max-w-2xl text-sm text-ink-muted sm:text-base">
+              Заповніть форму нижче — поля з <span className="text-red-600 font-semibold">*</span> є обов’язковими. Заявка одразу з’являється в «Демо адмінки».
             </p>
           </div>
           <button
             type="button"
             onClick={openTelegram}
-            className="inline-flex items-center gap-2 self-start rounded-xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-xs font-semibold text-[#1d6fb0] hover:bg-sky-100 transition-colors shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 self-start rounded-lg border border-line-strong bg-canvas px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-muted transition-colors shrink-0 cursor-pointer"
           >
-            <Send className="h-4 w-4" />
-            Або через Telegram-бот
+            <Send className="h-3.5 w-3.5 text-primary" />
+            Через Telegram-бот
           </button>
         </div>
+      </section>
 
-        <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-          {/* Section 1: Дані заявника */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-sm">
-            <div className="mb-5 flex items-center gap-3 border-b border-slate-100 pb-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft text-primary">
-                <User className="h-5 w-5" />
-              </div>
+      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+        <form onSubmit={handleSubmit} className="space-y-8" noValidate>
+          {/* Section 01 */}
+          <fieldset className="rounded-xl border border-line bg-surface p-6 sm:p-8">
+            <legend className="sr-only">Дані заявника</legend>
+            <div className="mb-6 flex items-baseline gap-3 border-b border-line pb-4">
+              <span className="text-xs font-semibold text-ink-subtle tabular-nums">01 /</span>
               <div>
-                <h2 className="font-heading text-lg font-bold text-slate-900">
-                  1. Дані заявника
-                </h2>
-                <p className="text-xs text-slate-500">
-                  Контактна інформація для зв’язку та уточнення деталей
-                </p>
+                <h2 className="font-heading text-lg font-bold text-ink">Дані заявника</h2>
+                <p className="text-xs text-ink-subtle">Контакти для зв’язку та уточнення деталей</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
-                  Ім’я та прізвище <span className="text-red-500">*</span>
+                <label className="mb-1.5 block text-sm font-medium text-ink">
+                  Ім’я та прізвище <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="text"
                   value={form.fullName}
                   onChange={(e) => handleChange('fullName', e.target.value)}
                   placeholder="Наприклад, Марія Коваленко"
-                  className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors ${
-                    errors.fullName
-                      ? 'border-red-400 bg-red-50/40 focus:border-red-500'
-                      : 'border-slate-300 bg-white focus:border-primary focus:ring-2 focus:ring-primary/15'
-                  }`}
+                  className={`${inputBase} ${errors.fullName ? inputErr : inputOk}`}
                 />
                 {errors.fullName && (
                   <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
@@ -277,19 +274,15 @@ export default function HelpRequestPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
-                  Номер телефону <span className="text-red-500">*</span>
+                <label className="mb-1.5 block text-sm font-medium text-ink">
+                  Номер телефону <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="tel"
                   value={form.phone}
                   onChange={(e) => handleChange('phone', e.target.value)}
                   placeholder="+380 (XX) XXX-XX-XX"
-                  className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors ${
-                    errors.phone
-                      ? 'border-red-400 bg-red-50/40 focus:border-red-500'
-                      : 'border-slate-300 bg-white focus:border-primary focus:ring-2 focus:ring-primary/15'
-                  }`}
+                  className={`${inputBase} ${errors.phone ? inputErr : inputOk}`}
                 />
                 {errors.phone && (
                   <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
@@ -300,7 +293,7 @@ export default function HelpRequestPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label className="mb-1.5 block text-sm font-medium text-ink">
                   Telegram або інший контакт
                 </label>
                 <input
@@ -308,25 +301,25 @@ export default function HelpRequestPage() {
                   value={form.contactExtra}
                   onChange={(e) => handleChange('contactExtra', e.target.value)}
                   placeholder="@username або Viber / Signal"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors"
+                  className={`${inputBase} ${inputOk}`}
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
-                  Email <span className="text-xs font-normal text-slate-400">(необов’язково)</span>
+                <label className="mb-1.5 block text-sm font-medium text-ink">
+                  Email <span className="text-xs font-normal text-ink-subtle">(необов’язково)</span>
                 </label>
                 <input
                   type="email"
                   value={form.email}
                   onChange={(e) => handleChange('email', e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors"
+                  className={`${inputBase} ${inputOk}`}
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label className="mb-1.5 block text-sm font-medium text-ink">
                   Кількість осіб
                 </label>
                 <input
@@ -335,18 +328,18 @@ export default function HelpRequestPage() {
                   max="500"
                   value={form.peopleCount}
                   onChange={(e) => handleChange('peopleCount', e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors"
+                  className={`${inputBase} ${inputOk} tabular-nums`}
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label className="mb-1.5 block text-sm font-medium text-ink">
                   Статус / роль заявника
                 </label>
                 <select
                   value={form.role}
                   onChange={(e) => handleChange('role', e.target.value as ApplicantRole)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors"
+                  className={`${inputBase} ${inputOk}`}
                 >
                   {APPLICANT_ROLES.map((role) => (
                     <option key={role} value={role}>
@@ -357,7 +350,7 @@ export default function HelpRequestPage() {
               </div>
 
               <div className="sm:col-span-2">
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label className="mb-1.5 block text-sm font-medium text-ink">
                   Кого представляє
                 </label>
                 <input
@@ -365,41 +358,32 @@ export default function HelpRequestPage() {
                   value={form.representing}
                   onChange={(e) => handleChange('representing', e.target.value)}
                   placeholder="Наприклад, багатодітна родина, шелтер для ВПО, назва ГО або громади"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors"
+                  className={`${inputBase} ${inputOk}`}
                 />
               </div>
             </div>
-          </div>
+          </fieldset>
 
-          {/* Section 2: Локація */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-sm">
-            <div className="mb-5 flex items-center gap-3 border-b border-slate-100 pb-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
-                <MapPin className="h-5 w-5" />
-              </div>
+          {/* Section 02 */}
+          <fieldset className="rounded-xl border border-line bg-surface p-6 sm:p-8">
+            <legend className="sr-only">Локація</legend>
+            <div className="mb-6 flex items-baseline gap-3 border-b border-line pb-4">
+              <span className="text-xs font-semibold text-ink-subtle tabular-nums">02 /</span>
               <div>
-                <h2 className="font-heading text-lg font-bold text-slate-900">
-                  2. Локація
-                </h2>
-                <p className="text-xs text-slate-500">
-                  Де саме потрібна доставка або евакуація
-                </p>
+                <h2 className="font-heading text-lg font-bold text-ink">Локація</h2>
+                <p className="text-xs text-ink-subtle">Місце доставки допомоги або евакуації</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
-                  Область <span className="text-red-500">*</span>
+                <label className="mb-1.5 block text-sm font-medium text-ink">
+                  Область <span className="text-red-600">*</span>
                 </label>
                 <select
                   value={form.oblast}
                   onChange={(e) => handleChange('oblast', e.target.value)}
-                  className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors ${
-                    errors.oblast
-                      ? 'border-red-400 bg-red-50/40 focus:border-red-500'
-                      : 'border-slate-300 bg-white focus:border-primary focus:ring-2 focus:ring-primary/15'
-                  }`}
+                  className={`${inputBase} ${errors.oblast ? inputErr : inputOk}`}
                 >
                   <option value="">Оберіть область...</option>
                   {UKRAINE_OBLASTS.map((obl) => (
@@ -417,19 +401,15 @@ export default function HelpRequestPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
-                  Населений пункт <span className="text-red-500">*</span>
+                <label className="mb-1.5 block text-sm font-medium text-ink">
+                  Населений пункт <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="text"
                   value={form.settlement}
                   onChange={(e) => handleChange('settlement', e.target.value)}
                   placeholder="Наприклад, м. Ізюм"
-                  className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors ${
-                    errors.settlement
-                      ? 'border-red-400 bg-red-50/40 focus:border-red-500'
-                      : 'border-slate-300 bg-white focus:border-primary focus:ring-2 focus:ring-primary/15'
-                  }`}
+                  className={`${inputBase} ${errors.settlement ? inputErr : inputOk}`}
                 />
                 {errors.settlement && (
                   <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
@@ -440,7 +420,7 @@ export default function HelpRequestPage() {
               </div>
 
               <div className="sm:col-span-2">
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label className="mb-1.5 block text-sm font-medium text-ink">
                   Адреса або орієнтовне місце
                 </label>
                 <input
@@ -448,51 +428,46 @@ export default function HelpRequestPage() {
                   value={form.address}
                   onChange={(e) => handleChange('address', e.target.value)}
                   placeholder="Вулиця, будинок, квартира або відділення пошти / орієнтир"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors"
+                  className={`${inputBase} ${inputOk}`}
                 />
               </div>
             </div>
-          </div>
+          </fieldset>
 
-          {/* Section 3: Деталі допомоги */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-sm">
-            <div className="mb-5 flex items-center gap-3 border-b border-slate-100 pb-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                <PackageOpen className="h-5 w-5" />
-              </div>
+          {/* Section 03 */}
+          <fieldset className="rounded-xl border border-line bg-surface p-6 sm:p-8">
+            <legend className="sr-only">Деталі допомоги</legend>
+            <div className="mb-6 flex items-baseline gap-3 border-b border-line pb-4">
+              <span className="text-xs font-semibold text-ink-subtle tabular-nums">03 /</span>
               <div>
-                <h2 className="font-heading text-lg font-bold text-slate-900">
-                  3. Деталі допомоги
-                </h2>
-                <p className="text-xs text-slate-500">
-                  Оберіть потрібні категорії та опишіть вашу ситуацію
-                </p>
+                <h2 className="font-heading text-lg font-bold text-ink">Деталі допомоги</h2>
+                <p className="text-xs text-ink-subtle">Оберіть потрібні категорії та опишіть ситуацію</p>
               </div>
             </div>
 
-            <div className="space-y-5">
+            <div className="space-y-6">
               <div>
-                <label className="mb-2.5 block text-sm font-semibold text-slate-800">
-                  Тип допомоги <span className="text-red-500">*</span>{' '}
-                  <span className="text-xs font-normal text-slate-500">(можна обрати декілька)</span>
+                <label className="mb-2.5 block text-sm font-medium text-ink">
+                  Тип допомоги <span className="text-red-600">*</span>{' '}
+                  <span className="text-xs font-normal text-ink-subtle">(можна обрати декілька)</span>
                 </label>
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                   {HELP_CATEGORIES.map((cat) => {
                     const checked = form.categories.includes(cat);
                     return (
                       <label
                         key={cat}
-                        className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-3 text-sm font-medium transition-colors ${
+                        className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3.5 py-2.5 text-sm font-medium transition-colors ${
                           checked
                             ? 'border-primary bg-primary-soft text-primary'
-                            : 'border-slate-200 bg-slate-50/70 text-slate-700 hover:bg-slate-100'
+                            : 'border-line bg-canvas text-ink-muted hover:border-line-strong hover:text-ink'
                         }`}
                       >
                         <input
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleCategory(cat)}
-                          className="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary"
+                          className="h-4 w-4 rounded border-line-strong accent-primary"
                         />
                         <span>{cat}</span>
                       </label>
@@ -508,19 +483,15 @@ export default function HelpRequestPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
-                  Опис ситуації <span className="text-red-500">*</span>
+                <label className="mb-1.5 block text-sm font-medium text-ink">
+                  Опис ситуації <span className="text-red-600">*</span>
                 </label>
                 <textarea
                   rows={4}
                   value={form.description}
                   onChange={(e) => handleChange('description', e.target.value)}
                   placeholder="Опишіть вашу потребу, склад родини, вік дітей або інші важливі деталі..."
-                  className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors ${
-                    errors.description
-                      ? 'border-red-400 bg-red-50/40 focus:border-red-500'
-                      : 'border-slate-300 bg-white focus:border-primary focus:ring-2 focus:ring-primary/15'
-                  }`}
+                  className={`${inputBase} ${errors.description ? inputErr : inputOk}`}
                 />
                 {errors.description && (
                   <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
@@ -531,7 +502,7 @@ export default function HelpRequestPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label className="mb-1.5 block text-sm font-medium text-ink">
                   Обсяг / кількість допомоги
                 </label>
                 <input
@@ -539,24 +510,24 @@ export default function HelpRequestPage() {
                   value={form.amount}
                   onChange={(e) => handleChange('amount', e.target.value)}
                   placeholder="Наприклад, 2 продуктові набори, 10 листів OSB, 1 дитячий бокс"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors"
+                  className={`${inputBase} ${inputOk}`}
                 />
               </div>
 
               <div>
-                <label className="mb-2.5 block text-sm font-semibold text-slate-800">
+                <label className="mb-2.5 block text-sm font-medium text-ink">
                   Терміновість
                 </label>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                   {URGENCY_LEVELS.map((lvl) => {
                     const selected = form.urgency === lvl.value;
                     return (
                       <label
                         key={lvl.value}
-                        className={`flex cursor-pointer flex-col rounded-xl border p-3.5 transition-colors ${
+                        className={`flex cursor-pointer flex-col rounded-lg border p-3.5 transition-colors ${
                           selected
-                            ? 'border-primary bg-primary-soft ring-1 ring-primary/20'
-                            : 'border-slate-200 bg-white hover:bg-slate-50'
+                            ? 'border-primary bg-primary-soft'
+                            : 'border-line bg-surface hover:bg-canvas'
                         }`}
                       >
                         <div className="flex items-center gap-2">
@@ -568,13 +539,13 @@ export default function HelpRequestPage() {
                             onChange={(e) =>
                               handleChange('urgency', e.target.value as UrgencyLevel)
                             }
-                            className="h-4 w-4 border-slate-300 text-primary focus:ring-primary"
+                            className="h-4 w-4 accent-primary"
                           />
-                          <span className="text-sm font-bold text-slate-900">
+                          <span className="text-sm font-semibold text-ink">
                             {lvl.label}
                           </span>
                         </div>
-                        <span className="mt-1.5 pl-6 text-xs text-slate-500 leading-snug">
+                        <span className="mt-1 pl-6 text-xs text-ink-subtle leading-snug">
                           {lvl.description}
                         </span>
                       </label>
@@ -584,7 +555,7 @@ export default function HelpRequestPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label className="mb-1.5 block text-sm font-medium text-ink">
                   Додаткова інформація
                 </label>
                 <textarea
@@ -592,27 +563,27 @@ export default function HelpRequestPage() {
                   value={form.additionalInfo}
                   onChange={(e) => handleChange('additionalInfo', e.target.value)}
                   placeholder="Зручний час для дзвінка, особливі умови доступу, можливість самовивозу тощо"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors"
+                  className={`${inputBase} ${inputOk}`}
                 />
               </div>
             </div>
-          </div>
+          </fieldset>
 
           {/* Consent & Submit */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="rounded-xl border border-line bg-surface p-6 sm:p-7">
             <label className="flex cursor-pointer items-start gap-3">
               <input
                 type="checkbox"
                 checked={form.consent}
                 onChange={(e) => handleChange('consent', e.target.checked)}
-                className="mt-1 h-4.5 w-4.5 rounded border-slate-300 text-primary focus:ring-primary"
+                className="mt-0.5 h-4 w-4 rounded border-line-strong accent-primary"
               />
-              <span className="text-sm text-slate-700 leading-relaxed">
-                Я даю згоду на обробку персональних даних <span className="text-red-500">*</span> та погоджуюсь із{' '}
+              <span className="text-sm text-ink-muted leading-relaxed">
+                Я даю згоду на обробку персональних даних <span className="text-red-600">*</span> та погоджуюсь із{' '}
                 <button
                   type="button"
                   onClick={openPrivacy}
-                  className="font-semibold text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary cursor-pointer"
+                  className="font-semibold text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary cursor-pointer"
                 >
                   Політикою обробки персональних даних
                 </button>
@@ -626,17 +597,16 @@ export default function HelpRequestPage() {
               </p>
             )}
 
-            <div className="mt-6 flex flex-col items-stretch justify-between gap-4 border-t border-slate-100 pt-5 sm:flex-row sm:items-center">
-              <p className="flex items-center gap-2 text-xs text-slate-500">
-                <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
-                Демо-режим: дані зберігаються локально у вашому браузері.
+            <div className="mt-6 flex flex-col items-stretch justify-between gap-4 border-t border-line pt-5 sm:flex-row sm:items-center">
+              <p className="text-xs text-ink-subtle">
+                Демо-режим: усі дані зберігаються локально у вашому браузері.
               </p>
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-base font-bold text-white shadow-md shadow-accent/25 hover:bg-accent-hover transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-7 py-3 text-sm font-semibold text-white hover:bg-accent-hover transition-colors cursor-pointer"
               >
                 Відправити заявку
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </div>

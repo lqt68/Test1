@@ -1,25 +1,20 @@
 import { useState, type ComponentType } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Megaphone,
   X,
   ArrowRight,
-  Send,
+  ArrowUpRight,
   ShoppingBasket,
   HeartHandshake,
   Truck,
   Hammer,
   Baby,
   Building2,
-  Calendar,
   Phone,
   Mail,
-  MapPin,
+  Send,
   ChevronLeft,
   ChevronRight,
-  ShieldCheck,
-  Clock,
-  CheckCircle2,
 } from 'lucide-react';
 import { ORG_INFO } from '../data/constants';
 import { DIRECTIONS, GALLERY_ITEMS, NEWS_ITEMS } from '../data/mockContent';
@@ -60,17 +55,15 @@ export default function HomePage() {
     <div>
       {/* 1. Банер важливих оголошень */}
       {!bannerDismissed && (
-        <div className="bg-amber-50 border-b border-amber-200">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
-            <div className="flex items-center gap-2.5 text-sm text-amber-950 min-w-0">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-200/70 text-amber-800">
-                <Megaphone className="h-4 w-4" />
-              </span>
-              <p className="font-medium leading-snug">
+        <div className="bg-primary-dark text-white border-b border-white/10">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-3 text-xs sm:text-sm min-w-0">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              <p className="leading-snug text-slate-100">
                 <span>Увага! Відкрито збір заявок на продуктові набори для Харківської області</span>{' '}
                 <Link
                   to="/help?category=Продукти%20харчування"
-                  className="inline-flex items-center gap-1 font-bold text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary ml-1 whitespace-nowrap"
+                  className="inline-flex items-center gap-1 font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white ml-1.5 whitespace-nowrap"
                 >
                   Подати заявку
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -80,150 +73,139 @@ export default function HomePage() {
             <button
               type="button"
               onClick={dismissBanner}
-              className="shrink-0 rounded-lg p-1 text-amber-700 hover:bg-amber-200/60 hover:text-amber-950 transition-colors cursor-pointer"
+              className="shrink-0 rounded-md p-1 text-slate-400 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
               aria-label="Закрити оголошення"
             >
-              <X className="h-4.5 w-4.5" />
+              <X className="h-4 w-4" />
             </button>
           </div>
         </div>
       )}
 
-      {/* 2. Hero-блок */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-10"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 20% 25%, #ffffff 1px, transparent 1px), radial-gradient(circle at 80% 70%, #ffffff 1px, transparent 1px)',
-            backgroundSize: '36px 36px',
-          }}
-        />
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
-          <div className="lg:col-span-7 animate-fade-in-up">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-sky-100">
-              <ShieldCheck className="h-4 w-4 text-amber-300" />
-              Офіційна благодійна організація • Працюємо по всій Україні
-            </span>
+      {/* 2. Hero-блок (редакційний світлий спліт) */}
+      <section className="bg-canvas border-b border-line">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-6 animate-fade-in-up">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+                {ORG_INFO.fullName} · ЄДРПОУ {ORG_INFO.edrpou}
+              </p>
 
-            <h1 className="mt-5 font-heading text-3xl font-extrabold tracking-tight sm:text-5xl leading-[1.12]">
-              Поруч із тими, кому зараз потрібна <span className="text-amber-300">опора</span>
-            </h1>
+              <h1 className="mt-5 font-heading text-4xl font-extrabold tracking-tight text-ink sm:text-[52px] leading-[1.06]">
+                Поруч із тими, кому зараз потрібна опора
+              </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-sky-100 sm:text-lg">
-              {ORG_INFO.mission} Подайте заявку онлайн за 3 хвилини — наші координатори оперативно опрацюють звернення та повідомлять про статус.
-            </p>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-muted sm:text-[17px]">
+                {ORG_INFO.mission} Подайте заявку онлайн — наші координатори опрацюють звернення та повідомлять про кожен етап доставки.
+              </p>
 
-            <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
-              <Link
-                to="/help"
-                className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-accent px-7 py-3.5 text-base font-bold text-white shadow-lg shadow-slate-950/25 hover:bg-accent-hover transition-colors"
-              >
-                Звернутися за допомогою
-                <ArrowRight className="h-5 w-5" />
-              </Link>
-              <button
-                type="button"
-                onClick={openTelegram}
-                className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-base font-semibold text-white backdrop-blur-xs hover:bg-white/20 transition-colors cursor-pointer"
-              >
-                <Send className="h-4.5 w-4.5" />
-                Перейти в Telegram-бот
-              </button>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link
+                  to="/help"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-accent-hover transition-colors"
+                >
+                  Звернутися за допомогою
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={openTelegram}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface px-5 py-3 text-sm font-semibold text-ink hover:bg-surface-muted transition-colors cursor-pointer"
+                >
+                  <Send className="h-4 w-4 text-primary" />
+                  Перейти в Telegram-бот
+                </button>
+              </div>
             </div>
 
-            <div className="mt-9 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-sm text-sky-100">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4.5 w-4.5 text-emerald-300" />
-                <span><strong className="text-white">1 420</strong> виконаних заявок</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4.5 w-4.5 text-emerald-300" />
-                <span><strong className="text-white">4 850</strong> людей підтримано</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4.5 w-4.5 text-emerald-300" />
-                <span><strong className="text-white">12</strong> областей</span>
-              </div>
+            <div className="lg:col-span-6">
+              <figure>
+                <SafeImage
+                  src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1100&q=80"
+                  alt="Волонтери БФ «Опора» готують гуманітарну допомогу"
+                  fallbackTitle="Команда БФ «Опора»"
+                  fallbackSubtitle="Щоденна гуманітарна допомога громадам України"
+                  className="aspect-[16/10] w-full rounded-lg border border-line object-cover"
+                />
+                <figcaption className="mt-2.5 flex items-center justify-between gap-4 text-xs text-ink-subtle">
+                  <span>Сортування зимових продуктових наборів перед відправкою в громади</span>
+                  <span className="shrink-0 tabular-nums">Грудень 2026</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-white/10 p-2.5 shadow-2xl backdrop-blur-xs">
-              <SafeImage
-                src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1000&q=80"
-                alt="Волонтери БФ «Опора» готують гуманітарну допомогу"
-                fallbackTitle="Команда БФ «Опора»"
-                fallbackSubtitle="Щоденна гуманітарна допомога громадам України"
-                className="aspect-[4/3] w-full rounded-2xl object-cover"
-              />
-              <div className="absolute bottom-5 left-5 right-5 rounded-2xl bg-white/95 p-4 text-slate-900 shadow-lg">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                      Прозорий процес
-                    </p>
-                    <p className="mt-0.5 text-sm font-bold text-slate-900">
-                      Кожна заявка отримує номер і трекінг статусу
-                    </p>
-                  </div>
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                    <Clock className="h-5 w-5" />
-                  </div>
-                </div>
-              </div>
+          {/* Metrics ledger strip */}
+          <div className="mt-12 grid grid-cols-1 divide-y divide-line border-t border-line pt-8 sm:grid-cols-3 sm:divide-y-0 sm:divide-x">
+            <div className="pb-5 sm:pb-0 sm:pr-8">
+              <p className="font-heading text-3xl font-extrabold text-primary tabular-nums sm:text-4xl">
+                1 420
+              </p>
+              <p className="mt-1 text-sm text-ink-muted">виконаних заявок із підтвердженням</p>
+            </div>
+            <div className="py-5 sm:py-0 sm:px-8">
+              <p className="font-heading text-3xl font-extrabold text-primary tabular-nums sm:text-4xl">
+                4 850
+              </p>
+              <p className="mt-1 text-sm text-ink-muted">людей отримали адресну підтримку</p>
+            </div>
+            <div className="pt-5 sm:pt-0 sm:pl-8">
+              <p className="font-heading text-3xl font-extrabold text-primary tabular-nums sm:text-4xl">
+                12
+              </p>
+              <p className="mt-1 text-sm text-ink-muted">областей із регулярними маршрутами</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* 3. Напрямки діяльності */}
-      <section className="py-16 sm:py-20 bg-white">
+      <section className="bg-surface py-16 sm:py-20 border-b border-line">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-accent">
-                Як ми допомагаємо
-              </span>
-              <h2 className="mt-2 font-heading text-2xl font-extrabold text-slate-900 sm:text-3xl">
+              <h2 className="font-heading text-2xl font-extrabold text-ink sm:text-3xl">
                 Напрямки діяльності
               </h2>
-              <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
-                Оберіть потрібну категорію, щоб одразу перейти до форми подання заявки з обраним напрямком.
+              <p className="mt-2 max-w-2xl text-sm text-ink-muted sm:text-base">
+                Оберіть напрямок, щоб одразу відкрити форму заявки з потрібною категорією.
               </p>
             </div>
             <Link
               to="/achievements"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-light transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline underline-offset-4 shrink-0"
             >
               Результати роботи
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {DIRECTIONS.map((item) => {
+          <div className="mt-10 grid grid-cols-1 border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3">
+            {DIRECTIONS.map((item, idx) => {
               const IconComp = ICON_MAP[item.icon];
               return (
                 <Link
                   key={item.id}
                   to={`/help?category=${encodeURIComponent(item.category)}`}
-                  className="group flex flex-col rounded-2xl border border-slate-200 bg-slate-50/60 p-6 transition-all hover:border-primary/30 hover:bg-white hover:shadow-lg hover:shadow-primary/5"
+                  className="group flex flex-col justify-between border-r border-b border-line bg-surface p-6 sm:p-7 transition-colors hover:bg-canvas"
                 >
-                  <div
-                    className={`flex h-12 w-12 items-center justify-center rounded-xl ${item.color} transition-transform group-hover:scale-105`}
-                  >
-                    <IconComp className="h-6 w-6" />
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <IconComp className="h-5 w-5 text-primary" />
+                      <span className="text-xs font-medium text-ink-subtle tabular-nums">
+                        0{idx + 1}
+                      </span>
+                    </div>
+                    <h3 className="mt-6 font-heading text-lg font-bold text-ink group-hover:text-primary transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                      {item.description}
+                    </p>
                   </div>
-                  <h3 className="mt-5 font-heading text-lg font-bold text-slate-900 group-hover:text-primary transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-                    {item.description}
-                  </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
                     Подати заявку
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </Link>
               );
@@ -233,54 +215,56 @@ export default function HomePage() {
       </section>
 
       {/* 4. Актуальні новини */}
-      <section className="py-16 sm:py-20 bg-slate-50 border-y border-slate-200/70">
+      <section className="bg-canvas py-16 sm:py-20 border-b border-line">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-accent">
-              Події та звіти
-            </span>
-            <h2 className="mt-2 font-heading text-2xl font-extrabold text-slate-900 sm:text-3xl">
-              Актуальні новини
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
-              Останні гуманітарні виїзди, завершені збори та важливі оновлення від нашої команди.
-            </p>
+          <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="font-heading text-2xl font-extrabold text-ink sm:text-3xl">
+                Актуальні новини
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm text-ink-muted sm:text-base">
+                Останні гуманітарні виїзди, завершені програми та звітні оновлення.
+              </p>
+            </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
             {NEWS_ITEMS.map((news) => (
-              <article
-                key={news.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md"
-              >
-                <div className="relative overflow-hidden">
+              <article key={news.id} className="group flex flex-col">
+                <button
+                  type="button"
+                  onClick={() => setSelectedNews(news)}
+                  className="overflow-hidden rounded-lg border border-line bg-surface-muted text-left cursor-pointer"
+                >
                   <SafeImage
                     src={news.image}
                     alt={news.title}
                     fallbackTitle={news.category}
                     fallbackSubtitle={news.date}
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-300 hover:scale-105"
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
-                  <span className="absolute left-3.5 top-3.5 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-primary shadow-sm">
-                    {news.category}
-                  </span>
-                </div>
+                </button>
 
-                <div className="flex flex-1 flex-col p-5">
-                  <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                    <Calendar className="h-3.5 w-3.5" />
-                    {news.date}
-                  </div>
-                  <h3 className="mt-2.5 font-heading text-lg font-bold text-slate-900 leading-snug">
-                    {news.title}
+                <div className="mt-4 flex flex-1 flex-col">
+                  <p className="text-xs font-medium text-ink-subtle tabular-nums">
+                    {news.category} · {news.date}
+                  </p>
+                  <h3 className="mt-2 font-heading text-lg font-bold text-ink leading-snug">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedNews(news)}
+                      className="text-left hover:text-primary transition-colors cursor-pointer"
+                    >
+                      {news.title}
+                    </button>
                   </h3>
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
                     {news.excerpt}
                   </p>
                   <button
                     type="button"
                     onClick={() => setSelectedNews(news)}
-                    className="mt-5 inline-flex items-center gap-1.5 self-start text-sm font-bold text-primary hover:text-accent transition-colors cursor-pointer"
+                    className="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-primary hover:underline underline-offset-4 cursor-pointer"
                   >
                     Читати далі
                     <ArrowRight className="h-4 w-4" />
@@ -293,46 +277,43 @@ export default function HomePage() {
       </section>
 
       {/* 5. Фотогалерея */}
-      <section className="py-16 sm:py-20 bg-white">
+      <section className="bg-surface py-16 sm:py-20 border-b border-line">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-accent">
-                Живі кадри
-              </span>
-              <h2 className="mt-2 font-heading text-2xl font-extrabold text-slate-900 sm:text-3xl">
+              <h2 className="font-heading text-2xl font-extrabold text-ink sm:text-3xl">
                 Фотогалерея
               </h2>
-              <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
-                Щоденна робота наших складів, логістики та волонтерів у громадах України.
+              <p className="mt-2 max-w-2xl text-sm text-ink-muted sm:text-base">
+                Документальні кадри роботи складів, логістики та волонтерських екіпажів.
               </p>
             </div>
-            <span className="text-xs font-medium text-slate-500">
-              Натисніть на фото для перегляду
-            </span>
+            <span className="text-xs text-ink-subtle">Натисніть на кадр для збільшення</span>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {GALLERY_ITEMS.map((photo, index) => (
               <button
                 key={photo.id}
                 type="button"
                 onClick={() => setGalleryIndex(index)}
-                className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 text-left focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+                className="group text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg cursor-pointer"
               >
-                <SafeImage
-                  src={photo.image}
-                  alt={photo.title}
-                  fallbackTitle={photo.title}
-                  fallbackSubtitle={`${photo.location} • ${photo.date}`}
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/40 to-transparent p-4 pt-10 text-white">
-                  <p className="text-sm font-semibold leading-snug">{photo.title}</p>
-                  <p className="mt-0.5 text-xs text-slate-200">
-                    {photo.location} • {photo.date}
-                  </p>
+                <div className="overflow-hidden rounded-lg border border-line bg-surface-muted">
+                  <SafeImage
+                    src={photo.image}
+                    alt={photo.title}
+                    fallbackTitle={photo.title}
+                    fallbackSubtitle={`${photo.location} · ${photo.date}`}
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
                 </div>
+                <p className="mt-3 text-sm font-semibold text-ink group-hover:text-primary transition-colors">
+                  {photo.title}
+                </p>
+                <p className="mt-0.5 text-xs text-ink-subtle tabular-nums">
+                  {photo.location} · {photo.date}
+                </p>
               </button>
             ))}
           </div>
@@ -340,84 +321,85 @@ export default function HomePage() {
       </section>
 
       {/* 6. Контактний блок */}
-      <section className="py-16 bg-primary-soft border-t border-slate-200/80">
+      <section className="bg-canvas py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-white p-6 sm:p-10 shadow-sm border border-slate-200">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-5">
-                <span className="text-xs font-bold uppercase tracking-widest text-accent">
-                  Швидкий зв’язок
-                </span>
-                <h2 className="mt-2 font-heading text-2xl font-extrabold text-slate-900 sm:text-3xl">
-                  Потрібна консультація або термінова підтримка?
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-                  Наші оператори щодня приймають звернення за телефоном, у Telegram-боті та на електронну пошту.
-                </p>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Link
-                    to="/help"
-                    className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-white hover:bg-accent-hover transition-colors"
-                  >
-                    Звернутися за допомогою
-                  </Link>
-                  <Link
-                    to="/contacts"
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
-                  >
-                    Усі контакти
-                  </Link>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <h2 className="font-heading text-2xl font-extrabold text-ink sm:text-3xl leading-tight">
+                Потрібна консультація або термінова підтримка?
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+                Оператори щодня приймають звернення телефоном, у Telegram-боті та на електронну пошту.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  to="/help"
+                  className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover transition-colors"
+                >
+                  Звернутися за допомогою
+                </Link>
+                <Link
+                  to="/contacts"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:bg-surface-muted transition-colors"
+                >
+                  Усі контакти
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 divide-y divide-line border-y border-line">
+              <a
+                href={ORG_INFO.phoneHref}
+                className="flex items-center justify-between gap-4 py-5 group"
+              >
+                <div className="flex items-center gap-4 min-w-0">
+                  <Phone className="h-5 w-5 text-primary shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-ink-subtle">Телефон гарячої лінії</p>
+                    <p className="text-base font-bold text-ink tabular-nums group-hover:text-primary transition-colors">
+                      {ORG_INFO.phone}
+                    </p>
+                  </div>
                 </div>
-              </div>
+                <span className="hidden sm:inline text-xs text-ink-subtle shrink-0">
+                  Щодня 08:00–21:00
+                </span>
+              </a>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-7">
-                <a
-                  href={ORG_INFO.phoneHref}
-                  className="flex flex-col rounded-2xl border border-slate-200 bg-slate-50 p-5 hover:border-primary/40 hover:bg-white transition-colors"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white">
-                    <Phone className="h-5 w-5" />
+              <button
+                type="button"
+                onClick={openTelegram}
+                className="flex w-full items-center justify-between gap-4 py-5 text-left group cursor-pointer"
+              >
+                <div className="flex items-center gap-4 min-w-0">
+                  <Send className="h-5 w-5 text-primary shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-ink-subtle">Telegram-бот</p>
+                    <p className="text-base font-bold text-ink group-hover:text-primary transition-colors">
+                      {ORG_INFO.telegramHandle}
+                    </p>
                   </div>
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    Телефон
-                  </p>
-                  <p className="mt-1 text-sm font-bold text-slate-900">{ORG_INFO.phone}</p>
-                  <p className="mt-1 text-xs text-slate-500">Щодня 08:00–21:00</p>
-                </a>
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-ink-subtle group-hover:text-primary shrink-0" />
+              </button>
 
-                <button
-                  type="button"
-                  onClick={openTelegram}
-                  className="flex flex-col rounded-2xl border border-slate-200 bg-slate-50 p-5 text-left hover:border-sky-400 hover:bg-white transition-colors cursor-pointer"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2481CC] text-white">
-                    <Send className="h-5 w-5" />
+              <a
+                href={ORG_INFO.emailHref}
+                className="flex items-center justify-between gap-4 py-5 group"
+              >
+                <div className="flex items-center gap-4 min-w-0">
+                  <Mail className="h-5 w-5 text-primary shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-ink-subtle">Електронна пошта</p>
+                    <p className="text-base font-bold text-ink break-all group-hover:text-primary transition-colors">
+                      {ORG_INFO.email}
+                    </p>
                   </div>
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    Telegram
-                  </p>
-                  <p className="mt-1 text-sm font-bold text-slate-900">
-                    {ORG_INFO.telegramHandle}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500">Швидкі сповіщення</p>
-                </button>
-
-                <a
-                  href={ORG_INFO.emailHref}
-                  className="flex flex-col rounded-2xl border border-slate-200 bg-slate-50 p-5 hover:border-primary/40 hover:bg-white transition-colors"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white">
-                    <Mail className="h-5 w-5" />
-                  </div>
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    Email
-                  </p>
-                  <p className="mt-1 text-sm font-bold text-slate-900 break-all">
-                    {ORG_INFO.email}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500">Для запитів і партнерів</p>
-                </a>
-              </div>
+                </div>
+                <span className="hidden sm:inline text-xs text-ink-subtle shrink-0">
+                  Для запитів і партнерів
+                </span>
+              </a>
             </div>
           </div>
         </div>
@@ -429,7 +411,7 @@ export default function HomePage() {
         onClose={() => setSelectedNews(null)}
         title={selectedNews?.title || ''}
         subtitle={
-          selectedNews ? `${selectedNews.category} • ${selectedNews.date}` : ''
+          selectedNews ? `${selectedNews.category} · ${selectedNews.date}` : ''
         }
         maxWidth="max-w-2xl"
         footer={
@@ -437,14 +419,14 @@ export default function HomePage() {
             <button
               type="button"
               onClick={() => setSelectedNews(null)}
-              className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+              className="rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:bg-surface-muted cursor-pointer"
             >
               Закрити
             </button>
             <Link
               to="/help"
               onClick={() => setSelectedNews(null)}
-              className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-white hover:bg-accent-hover"
+              className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-white hover:bg-accent-hover"
             >
               Звернутися за допомогою
             </Link>
@@ -452,15 +434,15 @@ export default function HomePage() {
         }
       >
         {selectedNews && (
-          <div className="space-y-4">
+          <div className="space-y-5">
             <SafeImage
               src={selectedNews.image}
               alt={selectedNews.title}
               fallbackTitle={selectedNews.category}
               fallbackSubtitle={selectedNews.date}
-              className="aspect-[16/9] w-full rounded-xl object-cover"
+              className="aspect-[16/9] w-full rounded-lg border border-line object-cover"
             />
-            <div className="space-y-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+            <div className="space-y-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
               {selectedNews.content.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
@@ -475,19 +457,19 @@ export default function HomePage() {
         onClose={() => setGalleryIndex(null)}
         title={activePhoto?.title || ''}
         subtitle={
-          activePhoto ? `${activePhoto.location} • ${activePhoto.date}` : ''
+          activePhoto ? `${activePhoto.location} · ${activePhoto.date}` : ''
         }
         maxWidth="max-w-4xl"
         footer={
           <div className="flex w-full items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">
+            <span className="text-xs font-medium text-ink-subtle tabular-nums">
               Фото {(galleryIndex ?? 0) + 1} з {GALLERY_ITEMS.length}
             </span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={showPrevPhoto}
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink hover:bg-surface-muted cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
                 Попереднє
@@ -495,7 +477,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={showNextPhoto}
-                className="inline-flex items-center gap-1 rounded-xl bg-primary px-3.5 py-2 text-sm font-semibold text-white hover:bg-primary-dark cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-white hover:bg-primary-light cursor-pointer"
               >
                 Наступне
                 <ChevronRight className="h-4 w-4" />
@@ -505,21 +487,13 @@ export default function HomePage() {
         }
       >
         {activePhoto && (
-          <div className="space-y-3">
-            <SafeImage
-              src={activePhoto.image}
-              alt={activePhoto.title}
-              fallbackTitle={activePhoto.title}
-              fallbackSubtitle={`${activePhoto.location} • ${activePhoto.date}`}
-              className="aspect-[16/10] w-full rounded-xl object-cover"
-            />
-            <div className="flex items-center gap-2 text-sm text-slate-600">
-              <MapPin className="h-4 w-4 text-accent" />
-              <span>{activePhoto.location}</span>
-              <span>•</span>
-              <span>{activePhoto.date}</span>
-            </div>
-          </div>
+          <SafeImage
+            src={activePhoto.image}
+            alt={activePhoto.title}
+            fallbackTitle={activePhoto.title}
+            fallbackSubtitle={`${activePhoto.location} · ${activePhoto.date}`}
+            className="aspect-[16/10] w-full rounded-lg border border-line object-cover"
+          />
         )}
       </Modal>
     </div>

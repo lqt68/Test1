@@ -6,11 +6,8 @@ import {
   MapPin,
   Clock,
   Send,
-  Globe,
-  Share2,
-  PlayCircle,
-  MessageSquareWarning,
   ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
   AlertCircle,
 } from 'lucide-react';
@@ -33,6 +30,11 @@ const INITIAL_CONTACT: ContactFormState = {
   subject: 'Загальне питання',
   message: '',
 };
+
+const inputBase =
+  'w-full rounded-lg border px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-subtle/70 outline-none transition-colors';
+const inputOk = 'border-line-strong bg-surface focus:border-primary focus:ring-2 focus:ring-primary/10';
+const inputErr = 'border-red-400 bg-red-50/40 focus:border-red-500';
 
 export default function ContactsPage() {
   const { openTelegram } = useApp();
@@ -70,102 +72,83 @@ export default function ContactsPage() {
 
   return (
     <div>
-      {/* Header banner */}
-      <section className="bg-primary text-white py-12 sm:py-16">
+      {/* Editorial page header */}
+      <section className="bg-surface border-b border-line py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-amber-300">
-            <Phone className="h-3.5 w-3.5" />
-            Завжди на зв’язку
-          </span>
-          <h1 className="mt-3 font-heading text-3xl font-extrabold sm:text-4xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+            Зв’язок із командою
+          </p>
+          <h1 className="mt-2 font-heading text-3xl font-extrabold text-ink sm:text-4xl">
             Контакти
           </h1>
-          <p className="mt-3 max-w-2xl text-sm text-sky-100 sm:text-base leading-relaxed">
+          <p className="mt-2.5 max-w-2xl text-sm text-ink-muted sm:text-base leading-relaxed">
             Звертайтеся щодо отримання допомоги, волонтерства, корпоративного партнерства чи запитів від ЗМІ.
           </p>
         </div>
       </section>
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Contact cards */}
-          <div className="space-y-5 lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-5">
-              <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
-                  <Phone className="h-5 w-5" />
-                </div>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          {/* Contact list */}
+          <div className="lg:col-span-5 space-y-8">
+            <div className="divide-y divide-line border-y border-line">
+              <div className="flex items-start gap-4 py-5">
+                <Phone className="h-5 w-5 shrink-0 mt-0.5 text-primary" />
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    Телефони
-                  </p>
+                  <p className="text-xs font-medium text-ink-subtle">Телефони</p>
                   <a
                     href={ORG_INFO.phoneHref}
-                    className="mt-1 block text-base font-bold text-slate-900 hover:text-primary"
+                    className="mt-1 block text-base font-bold text-ink hover:text-primary tabular-nums"
                   >
                     {ORG_INFO.phone}
                   </a>
                   <a
                     href={ORG_INFO.mobileHref}
-                    className="block text-sm font-medium text-slate-600 hover:text-primary"
+                    className="block text-sm text-ink-muted hover:text-primary tabular-nums"
                   >
                     {ORG_INFO.mobile} (координатор)
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                  <Mail className="h-5 w-5" />
-                </div>
+              <div className="flex items-start gap-4 py-5">
+                <Mail className="h-5 w-5 shrink-0 mt-0.5 text-primary" />
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    Електронна пошта
-                  </p>
+                  <p className="text-xs font-medium text-ink-subtle">Електронна пошта</p>
                   <a
                     href={ORG_INFO.emailHref}
-                    className="mt-1 block text-base font-bold text-slate-900 hover:text-primary break-all"
+                    className="mt-1 block text-base font-bold text-ink hover:text-primary break-all"
                   >
                     {ORG_INFO.email}
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                  <MapPin className="h-5 w-5" />
-                </div>
+              <div className="flex items-start gap-4 py-5">
+                <MapPin className="h-5 w-5 shrink-0 mt-0.5 text-primary" />
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    Адреса офісу та складу
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-slate-900">
-                    {ORG_INFO.address}
-                  </p>
+                  <p className="text-xs font-medium text-ink-subtle">Адреса офісу та складу</p>
+                  <p className="mt-1 text-sm font-semibold text-ink">{ORG_INFO.address}</p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
-                  <Clock className="h-5 w-5" />
-                </div>
+              <div className="flex items-start gap-4 py-5">
+                <Clock className="h-5 w-5 shrink-0 mt-0.5 text-primary" />
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    Графік роботи
-                  </p>
-                  <p className="mt-1 text-sm text-slate-700">{ORG_INFO.schedule}</p>
+                  <p className="text-xs font-medium text-ink-subtle">Графік роботи</p>
+                  <p className="mt-1 text-sm text-ink-muted">{ORG_INFO.schedule}</p>
                 </div>
               </div>
 
-              <div className="border-t border-slate-100 pt-5">
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-3">
+              <div className="py-5">
+                <p className="text-xs font-medium text-ink-subtle mb-3">
                   Соціальні мережі та Telegram
                 </p>
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={openTelegram}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#2481CC] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1d6fb0] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold text-white hover:bg-primary-light transition-colors cursor-pointer"
                   >
                     <Send className="h-3.5 w-3.5" />
                     {ORG_INFO.telegramHandle}
@@ -174,82 +157,70 @@ export default function ContactsPage() {
                     href={ORG_INFO.socials.facebook}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                    className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-3 py-2 text-xs font-medium text-ink hover:bg-surface-muted"
                   >
-                    <Globe className="h-3.5 w-3.5" />
-                    Facebook
+                    Facebook <ArrowUpRight className="h-3 w-3 text-ink-subtle" />
                   </a>
                   <a
                     href={ORG_INFO.socials.instagram}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                    className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-3 py-2 text-xs font-medium text-ink hover:bg-surface-muted"
                   >
-                    <Share2 className="h-3.5 w-3.5" />
-                    Instagram
+                    Instagram <ArrowUpRight className="h-3 w-3 text-ink-subtle" />
                   </a>
                   <a
                     href={ORG_INFO.socials.youtube}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                    className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-3 py-2 text-xs font-medium text-ink hover:bg-surface-muted"
                   >
-                    <PlayCircle className="h-3.5 w-3.5" />
-                    YouTube
+                    YouTube <ArrowUpRight className="h-3 w-3 text-ink-subtle" />
                   </a>
                 </div>
               </div>
             </div>
 
-            {/* Feedback link block */}
-            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6">
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-200/70 text-amber-900">
-                  <MessageSquareWarning className="h-5 w-5" />
-                </div>
-                <div>
-                  <h2 className="font-heading text-base font-bold text-amber-950">
-                    Скарги та пропозиції
-                  </h2>
-                  <p className="mt-1 text-sm text-amber-900/90 leading-relaxed">
-                    Хочете повідомити про проблему, запропонувати покращення або залишити подяку?
-                  </p>
-                  <Link
-                    to="/feedback"
-                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline"
-                  >
-                    Перейти до форми звернення
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
+            {/* Feedback callout */}
+            <div className="rounded-xl border border-line bg-surface-muted/70 p-6">
+              <h2 className="font-heading text-base font-bold text-ink">
+                Скарги та пропозиції
+              </h2>
+              <p className="mt-1.5 text-sm text-ink-muted leading-relaxed">
+                Хочете повідомити про проблему, запропонувати покращення або залишити подяку?
+              </p>
+              <Link
+                to="/feedback"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline underline-offset-4"
+              >
+                Перейти до форми звернення
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
 
           {/* Contact form */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
-              <h2 className="font-heading text-2xl font-extrabold text-slate-900">
+            <div className="rounded-xl border border-line bg-surface p-6 sm:p-8">
+              <h2 className="font-heading text-2xl font-extrabold text-ink">
                 Зв’язатися з нами
               </h2>
-              <p className="mt-1.5 text-sm text-slate-600">
-                Напишіть нам — зазвичай ми відповідаємо протягом робочого дня. Для отримання гуманітарної допомоги, будь ласка, скористайтеся{' '}
-                <Link to="/help" className="font-semibold text-primary hover:underline">
+              <p className="mt-1.5 text-sm text-ink-muted">
+                Для отримання гуманітарної допомоги, будь ласка, скористайтеся{' '}
+                <Link to="/help" className="font-semibold text-primary underline decoration-primary/35 underline-offset-4">
                   спеціальною формою заявки
                 </Link>
                 .
               </p>
 
               {sent ? (
-                <div className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600">
-                    <CheckCircle2 className="h-8 w-8" />
+                <div className="mt-8 border-l-2 border-emerald-600 bg-emerald-50/70 p-6">
+                  <div className="flex items-center gap-2 text-emerald-700 font-semibold text-sm">
+                    <CheckCircle2 className="h-5 w-5" />
+                    Дякуємо за звернення
                   </div>
-                  <h3 className="mt-4 font-heading text-xl font-bold text-slate-900">
-                    Дякуємо за звернення!
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-700">
-                    Ваше повідомлення успішно відправлено (демо-імітація). Координатор фонду відповість за вказаним контактом.
+                  <p className="mt-2 text-sm text-ink-muted">
+                    Ваше повідомлення успішно відправлено (демо-імітація). Координатор відповість за вказаним контактом.
                   </p>
                   <button
                     type="button"
@@ -257,7 +228,7 @@ export default function ContactsPage() {
                       setForm(INITIAL_CONTACT);
                       setSent(false);
                     }}
-                    className="mt-6 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark cursor-pointer"
+                    className="mt-5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-light cursor-pointer"
                   >
                     Надіслати ще одне повідомлення
                   </button>
@@ -266,19 +237,15 @@ export default function ContactsPage() {
                 <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1.5 block text-sm font-semibold text-slate-800">
-                        Ваше ім’я <span className="text-red-500">*</span>
+                      <label className="mb-1.5 block text-sm font-medium text-ink">
+                        Ваше ім’я <span className="text-red-600">*</span>
                       </label>
                       <input
                         type="text"
                         value={form.name}
                         onChange={(e) => handleChange('name', e.target.value)}
                         placeholder="Іван Петренко"
-                        className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors ${
-                          errors.name
-                            ? 'border-red-400 bg-red-50/40'
-                            : 'border-slate-300 focus:border-primary focus:ring-2 focus:ring-primary/15'
-                        }`}
+                        className={`${inputBase} ${errors.name ? inputErr : inputOk}`}
                       />
                       {errors.name && (
                         <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
@@ -289,19 +256,15 @@ export default function ContactsPage() {
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-sm font-semibold text-slate-800">
-                        Телефон або Email <span className="text-red-500">*</span>
+                      <label className="mb-1.5 block text-sm font-medium text-ink">
+                        Телефон або Email <span className="text-red-600">*</span>
                       </label>
                       <input
                         type="text"
                         value={form.contact}
                         onChange={(e) => handleChange('contact', e.target.value)}
                         placeholder="+380... або name@email.com"
-                        className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors ${
-                          errors.contact
-                            ? 'border-red-400 bg-red-50/40'
-                            : 'border-slate-300 focus:border-primary focus:ring-2 focus:ring-primary/15'
-                        }`}
+                        className={`${inputBase} ${errors.contact ? inputErr : inputOk}`}
                       />
                       {errors.contact && (
                         <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
@@ -313,13 +276,13 @@ export default function ContactsPage() {
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                    <label className="mb-1.5 block text-sm font-medium text-ink">
                       Тема звернення
                     </label>
                     <select
                       value={form.subject}
                       onChange={(e) => handleChange('subject', e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+                      className={`${inputBase} ${inputOk}`}
                     >
                       <option value="Загальне питання">Загальне питання</option>
                       <option value="Партнерство та донорство">Партнерство та донорство</option>
@@ -330,19 +293,15 @@ export default function ContactsPage() {
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-sm font-semibold text-slate-800">
-                      Повідомлення <span className="text-red-500">*</span>
+                    <label className="mb-1.5 block text-sm font-medium text-ink">
+                      Повідомлення <span className="text-red-600">*</span>
                     </label>
                     <textarea
                       rows={5}
                       value={form.message}
                       onChange={(e) => handleChange('message', e.target.value)}
                       placeholder="Опишіть ваше питання або пропозицію..."
-                      className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors ${
-                        errors.message
-                          ? 'border-red-400 bg-red-50/40'
-                          : 'border-slate-300 focus:border-primary focus:ring-2 focus:ring-primary/15'
-                      }`}
+                      className={`${inputBase} ${errors.message ? inputErr : inputOk}`}
                     />
                     {errors.message && (
                       <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
@@ -354,7 +313,7 @@ export default function ContactsPage() {
 
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-accent-hover transition-colors sm:w-auto cursor-pointer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-accent-hover transition-colors sm:w-auto cursor-pointer"
                   >
                     <Send className="h-4 w-4" />
                     Надіслати повідомлення

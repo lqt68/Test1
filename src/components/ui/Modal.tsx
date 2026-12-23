@@ -43,27 +43,27 @@ export default function Modal({
       aria-label={title}
     >
       <div
-        className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-ink/55 backdrop-blur-[2px] transition-opacity"
         onClick={onClose}
       />
       <div
-        className={`relative z-10 flex max-h-[90vh] w-full ${maxWidth} animate-scale-in flex-col overflow-hidden rounded-2xl bg-white shadow-2xl border border-slate-200`}
+        className={`relative z-10 flex max-h-[90vh] w-full ${maxWidth} animate-scale-in flex-col overflow-hidden rounded-xl bg-surface shadow-xl border border-line`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-4 bg-white">
+        <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-4 bg-surface">
           <div className="min-w-0">
             {title && (
-              <h2 className="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+              <h2 className="text-lg font-bold text-ink leading-snug">
                 {title}
               </h2>
             )}
             {subtitle && (
-              <p className="mt-0.5 text-sm text-slate-500">{subtitle}</p>
+              <p className="mt-0.5 text-xs text-ink-subtle">{subtitle}</p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="shrink-0 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer"
+            className="shrink-0 rounded-md p-1.5 text-ink-subtle hover:bg-surface-muted hover:text-ink transition-colors cursor-pointer"
             aria-label="Закрити вікно"
           >
             <X className="h-5 w-5" />
@@ -73,7 +73,7 @@ export default function Modal({
         <div className="overflow-y-auto px-6 py-5 flex-1">{children}</div>
 
         {footer && (
-          <div className="border-t border-slate-100 bg-slate-50/80 px-6 py-4 flex flex-wrap items-center justify-end gap-3">
+          <div className="border-t border-line bg-canvas px-6 py-3.5 flex flex-wrap items-center justify-end gap-2.5">
             {footer}
           </div>
         )}

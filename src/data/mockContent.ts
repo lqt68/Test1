@@ -19,7 +19,7 @@ export const DIRECTIONS: DirectionItem[] = [
     category: 'Продукти харчування',
     description: 'Збалансовані продуктові набори для родин, літніх людей та внутрішньо переміщених осіб.',
     icon: 'ShoppingBasket',
-    color: 'bg-blue-50 text-blue-700',
+    color: 'text-primary',
   },
   {
     id: 'hygiene',
@@ -27,7 +27,7 @@ export const DIRECTIONS: DirectionItem[] = [
     category: 'Засоби гігієни',
     description: 'Сімейні та індивідуальні гігієнічні бокси, засоби догляду за немовлятами та людьми похилого віку.',
     icon: 'HeartHandshake',
-    color: 'bg-teal-50 text-teal-700',
+    color: 'text-primary',
   },
   {
     id: 'evacuation',
@@ -35,7 +35,7 @@ export const DIRECTIONS: DirectionItem[] = [
     category: 'Евакуація',
     description: 'Безпечний вивіз родин, маломобільних громадян та людей старшого віку з прифронтових зон.',
     icon: 'Truck',
-    color: 'bg-orange-50 text-orange-700',
+    color: 'text-primary',
   },
   {
     id: 'construction',
@@ -43,7 +43,7 @@ export const DIRECTIONS: DirectionItem[] = [
     category: 'Будівельні матеріали',
     description: 'OSB-плити, плівка, покрівельні та ремонтні набори для екстреного відновлення пошкодженого житла.',
     icon: 'Hammer',
-    color: 'bg-amber-50 text-amber-800',
+    color: 'text-primary',
   },
   {
     id: 'children',
@@ -51,7 +51,7 @@ export const DIRECTIONS: DirectionItem[] = [
     category: 'Допомога дітям',
     description: 'Дитяче харчування, теплий одяг, шкільні набори та психосоціальна підтримка для малечі.',
     icon: 'Baby',
-    color: 'bg-indigo-50 text-indigo-700',
+    color: 'text-primary',
   },
   {
     id: 'communities',
@@ -59,7 +59,7 @@ export const DIRECTIONS: DirectionItem[] = [
     category: 'Допомога громаді',
     description: 'Генератори, обігрівачі, вода та гуманітарна логістика для шелтерів, лікарень і місцевих громад.',
     icon: 'Building2',
-    color: 'bg-emerald-50 text-emerald-700',
+    color: 'text-primary',
   },
 ];
 
@@ -347,11 +347,11 @@ export const FINANCIAL_SUMMARY: FinancialSummaryRow[] = [
 
 export const EXPENSE_BREAKDOWN: ExpenseBreakdownItem[] = [
   { label: 'Продукти харчування та вода', percent: 41, color: 'bg-primary' },
-  { label: 'Засоби гігієни та догляд', percent: 18, color: 'bg-sky-600' },
-  { label: 'Будівельні матеріали для громад', percent: 17, color: 'bg-teal-600' },
+  { label: 'Засоби гігієни та догляд', percent: 18, color: 'bg-[#1E4A73]' },
+  { label: 'Будівельні матеріали для громад', percent: 17, color: 'bg-[#3A6A94]' },
   { label: 'Логістика, пальне та евакуація', percent: 16, color: 'bg-accent' },
-  { label: 'Дитячі та зимові програми', percent: 2, color: 'bg-indigo-500' },
-  { label: 'Адміністративні витрати і склад', percent: 6, color: 'bg-slate-400' },
+  { label: 'Дитячі та зимові програми', percent: 2, color: 'bg-[#6D90AE]' },
+  { label: 'Адміністративні витрати і склад', percent: 6, color: 'bg-[#A6A298]' },
 ];
 
 export const FINANCIAL_PDF_REPORTS: FinancialPdfReport[] = [
