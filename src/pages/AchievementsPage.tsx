@@ -1,69 +1,49 @@
-import { useState, type ComponentType } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  CheckCircle2,
-  Users,
-  MapPin,
   Play,
   Calendar,
   ArrowRight,
   Clock,
-  Award,
-} from 'lucide-react';
+  } from 'lucide-react';
 import { ACHIEVEMENT_STATS, PROJECTS, VIDEO_REPORTS } from '../data/mockContent';
 import SafeImage from '../components/ui/SafeImage';
 import Modal from '../components/ui/Modal';
-import type { StatIconName, VideoReport } from '../types';
-
-const STAT_ICONS: Record<StatIconName, ComponentType<{ className?: string }>> = {
-  CheckCircle2,
-  Users,
-  MapPin,
-};
+import type { VideoReport } from '../types';
 
 export default function AchievementsPage() {
   const [activeVideo, setActiveVideo] = useState<VideoReport | null>(null);
 
   return (
     <div>
-      {/* Header banner */}
-      <section className="bg-primary text-white py-12 sm:py-16">
+      <section className="border-b border-slate-200 bg-white py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-amber-300">
-            <Award className="h-3.5 w-3.5" />
-            Звітність і результати
-          </span>
-          <h1 className="mt-3 font-heading text-3xl font-extrabold sm:text-4xl">
+          <h1 className="font-heading text-3xl text-slate-900 font-bold sm:text-4xl">
             Попередні досягнення
           </h1>
-          <p className="mt-3 max-w-2xl text-sm text-sky-100 sm:text-base leading-relaxed">
-            Кожна цифра — це конкретна родина, доставлений вантаж і вчасно підтримана громада. Ознайомтеся з результатами наших ключових програм.
+          <p className="mt-3 max-w-2xl text-sm text-slate-600 sm:text-base leading-relaxed">
+            Що фонд зробив за 2025 і 2026 роки: програми, регіони, кількість людей, які отримали допомогу.
           </p>
         </div>
       </section>
 
-      {/* Key statistics */}
-      <section className="-mt-8 pb-12">
+      <section className="pt-10 pb-4">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {ACHIEVEMENT_STATS.map((stat) => {
-              const Icon = STAT_ICONS[stat.icon];
-              return (
+                            return (
                 <div
                   key={stat.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-md shadow-slate-900/5"
+                  className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-md"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="font-heading text-3xl font-extrabold text-primary sm:text-4xl">
+                      <p className="font-heading text-3xl font-bold text-primary sm:text-4xl">
                         {stat.value}
                       </p>
                       <p className="mt-1 text-base font-bold text-slate-900">
                         {stat.label}
                       </p>
-                    </div>
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                      <Icon className="h-6 w-6" />
                     </div>
                   </div>
                   <p className="mt-3 text-sm text-slate-500 leading-relaxed">
@@ -76,14 +56,10 @@ export default function AchievementsPage() {
         </div>
       </section>
 
-      {/* Implemented projects */}
       <section className="py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <span className="text-xs font-bold uppercase tracking-widest text-accent">
-              Кейси фонду
-            </span>
-            <h2 className="mt-1.5 font-heading text-2xl font-extrabold text-slate-900 sm:text-3xl">
+            <h2 className="mt-1.5 font-heading text-2xl font-bold text-slate-900 sm:text-3xl">
               Реалізовані проєкти
             </h2>
           </div>
@@ -92,7 +68,7 @@ export default function AchievementsPage() {
             {PROJECTS.map((project) => (
               <article
                 key={project.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow"
+                className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow"
               >
                 <div className="relative">
                   <SafeImage
@@ -127,15 +103,11 @@ export default function AchievementsPage() {
         </div>
       </section>
 
-      {/* Video reports */}
       <section className="bg-slate-100/70 border-t border-slate-200 py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-accent">
-                Медіазвіти
-              </span>
-              <h2 className="mt-1.5 font-heading text-2xl font-extrabold text-slate-900 sm:text-3xl">
+              <h2 className="mt-1.5 font-heading text-2xl font-bold text-slate-900 sm:text-3xl">
                 Відеозвіти
               </h2>
               <p className="mt-1.5 text-sm text-slate-600">
@@ -157,7 +129,7 @@ export default function AchievementsPage() {
                 key={video.id}
                 type="button"
                 onClick={() => setActiveVideo(video)}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm hover:shadow-md transition-all cursor-pointer"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition-colors cursor-pointer"
               >
                 <div className="relative overflow-hidden">
                   <SafeImage
@@ -165,10 +137,10 @@ export default function AchievementsPage() {
                     alt={video.title}
                     fallbackTitle={video.title}
                     fallbackSubtitle={video.duration}
-                    className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="aspect-video w-full object-cover transition-transform duration-300"
                   />
                   <div className="absolute inset-0 flex items-center justify-center bg-slate-950/30 transition-colors group-hover:bg-slate-950/45">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-white shadow-lg transition-transform group-hover:scale-110">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-white shadow-lg transition-transform">
                       <Play className="h-6 w-6 fill-white ml-0.5" />
                     </div>
                   </div>
@@ -192,7 +164,6 @@ export default function AchievementsPage() {
         </div>
       </section>
 
-      {/* Video preview modal */}
       <Modal
         isOpen={Boolean(activeVideo)}
         onClose={() => setActiveVideo(null)}
@@ -238,7 +209,7 @@ export default function AchievementsPage() {
               {activeVideo.summary}
             </p>
             <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              <p className="text-xs font-bold text-slate-500 mb-2">
                 Таймкоди відеозвіту
               </p>
               <ul className="space-y-1.5 text-sm text-slate-700">

@@ -67,7 +67,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           return (
             <div
               key={toast.id}
-              className={`pointer-events-auto animate-slide-in-right flex items-start gap-3 rounded-xl border ${styles.border} ${styles.bg} p-3.5 shadow-lg shadow-slate-900/10`}
+              className={`pointer-events-auto animate-slide-in-right flex items-start gap-3 rounded-xl border ${styles.border} ${styles.bg} p-3.5 shadow-lg`}
               role="status"
             >
               <div

@@ -2,9 +2,6 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   CheckCircle2,
-  User,
-  MapPin,
-  PackageOpen,
   ShieldCheck,
   AlertCircle,
   ArrowRight,
@@ -50,7 +47,7 @@ const INITIAL_FORM: HelpRequestFormData = {
 
 export default function HelpRequestPage() {
   const [searchParams] = useSearchParams();
-  const { addRequest, openPrivacy, openTelegram } = useApp();
+  const { addRequest, openTelegram } = useApp();
   const { showToast } = useToast();
 
   const [form, setForm] = useState<HelpRequestFormData>(INITIAL_FORM);
@@ -129,9 +126,9 @@ export default function HelpRequestPage() {
     const created = addRequest(form);
     setSubmittedRequest(created);
     showToast(
-      `Заявка №${created.id} додана до системи та вже доступна в «Демо адмінки».`,
+      `Заявка №${created.id} з’явилася в «Демо адмінки».`,
       'success',
-      'Заявку успішно зареєстровано'
+      'Заявку зареєстровано'
     );
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -150,12 +147,12 @@ export default function HelpRequestPage() {
             <CheckCircle2 className="h-9 w-9" />
           </div>
 
-          <h1 className="mt-6 font-heading text-2xl font-extrabold text-slate-900 sm:text-3xl">
-            Заявку успішно надіслано!
+          <h1 className="mt-6 font-heading text-2xl font-bold text-slate-900 sm:text-3xl">
+            Заявку зареєстровано
           </h1>
 
           <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 text-base font-medium text-emerald-950 leading-relaxed">
-            Заявка №{submittedRequest.id} отримана організацією. Поточний статус: «Отримано». Сповіщення надіслано операторам.
+            Заявка №{submittedRequest.id} збережена зі статусом «Отримано». Це демо: фонд її не отримає, дані лишилися у вашому браузері.
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-3 rounded-2xl bg-slate-50 p-5 text-left text-sm sm:grid-cols-2">
@@ -212,17 +209,13 @@ export default function HelpRequestPage() {
   return (
     <div className="py-10 sm:py-14">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        {/* Page Header */}
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-accent">
-              Онлайн-звернення
-            </span>
-            <h1 className="mt-1.5 font-heading text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            <h1 className="mt-1.5 font-heading text-3xl font-bold text-slate-900 sm:text-4xl">
               Звернутися за допомогою
             </h1>
             <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
-              Заповніть форму нижче — усі поля з <span className="text-red-500 font-semibold">*</span> є обов’язковими. Після відправлення заявка одразу потрапляє до демонстраційної адмін-панелі.
+              Поля з <span className="text-red-500 font-semibold">*</span> обов’язкові. У демо-версії заявка потрапляє лише в демо адмінки у вашому браузері.
             </p>
           </div>
           <button
@@ -236,12 +229,8 @@ export default function HelpRequestPage() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-          {/* Section 1: Дані заявника */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-sm">
             <div className="mb-5 flex items-center gap-3 border-b border-slate-100 pb-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft text-primary">
-                <User className="h-5 w-5" />
-              </div>
               <div>
                 <h2 className="font-heading text-lg font-bold text-slate-900">
                   1. Дані заявника
@@ -254,10 +243,11 @@ export default function HelpRequestPage() {
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label htmlFor="f-fullName" className="mb-1.5 block text-sm font-semibold text-slate-800">
                   Ім’я та прізвище <span className="text-red-500">*</span>
                 </label>
                 <input
+                  id="f-fullName"
                   type="text"
                   value={form.fullName}
                   onChange={(e) => handleChange('fullName', e.target.value)}
@@ -277,10 +267,11 @@ export default function HelpRequestPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label htmlFor="f-phone" className="mb-1.5 block text-sm font-semibold text-slate-800">
                   Номер телефону <span className="text-red-500">*</span>
                 </label>
                 <input
+                  id="f-phone"
                   type="tel"
                   value={form.phone}
                   onChange={(e) => handleChange('phone', e.target.value)}
@@ -300,10 +291,11 @@ export default function HelpRequestPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label htmlFor="f-contactExtra" className="mb-1.5 block text-sm font-semibold text-slate-800">
                   Telegram або інший контакт
                 </label>
                 <input
+                  id="f-contactExtra"
                   type="text"
                   value={form.contactExtra}
                   onChange={(e) => handleChange('contactExtra', e.target.value)}
@@ -313,10 +305,11 @@ export default function HelpRequestPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label htmlFor="f-email" className="mb-1.5 block text-sm font-semibold text-slate-800">
                   Email <span className="text-xs font-normal text-slate-400">(необов’язково)</span>
                 </label>
                 <input
+                  id="f-email"
                   type="email"
                   value={form.email}
                   onChange={(e) => handleChange('email', e.target.value)}
@@ -326,10 +319,11 @@ export default function HelpRequestPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label htmlFor="f-peopleCount" className="mb-1.5 block text-sm font-semibold text-slate-800">
                   Кількість осіб
                 </label>
                 <input
+                  id="f-peopleCount"
                   type="number"
                   min="1"
                   max="500"
@@ -340,10 +334,11 @@ export default function HelpRequestPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label htmlFor="f-role" className="mb-1.5 block text-sm font-semibold text-slate-800">
                   Статус / роль заявника
                 </label>
                 <select
+                  id="f-role"
                   value={form.role}
                   onChange={(e) => handleChange('role', e.target.value as ApplicantRole)}
                   className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors"
@@ -357,10 +352,11 @@ export default function HelpRequestPage() {
               </div>
 
               <div className="sm:col-span-2">
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label htmlFor="f-representing" className="mb-1.5 block text-sm font-semibold text-slate-800">
                   Кого представляє
                 </label>
                 <input
+                  id="f-representing"
                   type="text"
                   value={form.representing}
                   onChange={(e) => handleChange('representing', e.target.value)}
@@ -371,12 +367,8 @@ export default function HelpRequestPage() {
             </div>
           </div>
 
-          {/* Section 2: Локація */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-sm">
             <div className="mb-5 flex items-center gap-3 border-b border-slate-100 pb-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
-                <MapPin className="h-5 w-5" />
-              </div>
               <div>
                 <h2 className="font-heading text-lg font-bold text-slate-900">
                   2. Локація
@@ -389,10 +381,11 @@ export default function HelpRequestPage() {
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label htmlFor="f-oblast" className="mb-1.5 block text-sm font-semibold text-slate-800">
                   Область <span className="text-red-500">*</span>
                 </label>
                 <select
+                  id="f-oblast"
                   value={form.oblast}
                   onChange={(e) => handleChange('oblast', e.target.value)}
                   className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors ${
@@ -417,10 +410,11 @@ export default function HelpRequestPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label htmlFor="f-settlement" className="mb-1.5 block text-sm font-semibold text-slate-800">
                   Населений пункт <span className="text-red-500">*</span>
                 </label>
                 <input
+                  id="f-settlement"
                   type="text"
                   value={form.settlement}
                   onChange={(e) => handleChange('settlement', e.target.value)}
@@ -440,10 +434,11 @@ export default function HelpRequestPage() {
               </div>
 
               <div className="sm:col-span-2">
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label htmlFor="f-address" className="mb-1.5 block text-sm font-semibold text-slate-800">
                   Адреса або орієнтовне місце
                 </label>
                 <input
+                  id="f-address"
                   type="text"
                   value={form.address}
                   onChange={(e) => handleChange('address', e.target.value)}
@@ -454,12 +449,8 @@ export default function HelpRequestPage() {
             </div>
           </div>
 
-          {/* Section 3: Деталі допомоги */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-sm">
             <div className="mb-5 flex items-center gap-3 border-b border-slate-100 pb-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                <PackageOpen className="h-5 w-5" />
-              </div>
               <div>
                 <h2 className="font-heading text-lg font-bold text-slate-900">
                   3. Деталі допомоги
@@ -508,10 +499,11 @@ export default function HelpRequestPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label htmlFor="f-description" className="mb-1.5 block text-sm font-semibold text-slate-800">
                   Опис ситуації <span className="text-red-500">*</span>
                 </label>
                 <textarea
+                  id="f-description"
                   rows={4}
                   value={form.description}
                   onChange={(e) => handleChange('description', e.target.value)}
@@ -531,10 +523,11 @@ export default function HelpRequestPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label htmlFor="f-amount" className="mb-1.5 block text-sm font-semibold text-slate-800">
                   Обсяг / кількість допомоги
                 </label>
                 <input
+                  id="f-amount"
                   type="text"
                   value={form.amount}
                   onChange={(e) => handleChange('amount', e.target.value)}
@@ -584,10 +577,11 @@ export default function HelpRequestPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-800">
+                <label htmlFor="f-additionalInfo" className="mb-1.5 block text-sm font-semibold text-slate-800">
                   Додаткова інформація
                 </label>
                 <textarea
+                  id="f-additionalInfo"
                   rows={2}
                   value={form.additionalInfo}
                   onChange={(e) => handleChange('additionalInfo', e.target.value)}
@@ -598,7 +592,6 @@ export default function HelpRequestPage() {
             </div>
           </div>
 
-          {/* Consent & Submit */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <label className="flex cursor-pointer items-start gap-3">
               <input
@@ -609,13 +602,13 @@ export default function HelpRequestPage() {
               />
               <span className="text-sm text-slate-700 leading-relaxed">
                 Я даю згоду на обробку персональних даних <span className="text-red-500">*</span> та погоджуюсь із{' '}
-                <button
-                  type="button"
-                  onClick={openPrivacy}
+                <Link
+                  to="/privacy-policy"
+                  target="_blank"
                   className="font-semibold text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary cursor-pointer"
                 >
                   Політикою обробки персональних даних
-                </button>
+                </Link>
                 .
               </span>
             </label>
@@ -633,7 +626,7 @@ export default function HelpRequestPage() {
               </p>
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-base font-bold text-white shadow-md shadow-accent/25 hover:bg-accent-hover transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-base font-bold text-white shadow-md hover:bg-accent-hover transition-colors cursor-pointer"
               >
                 Відправити заявку
                 <ArrowRight className="h-5 w-5" />

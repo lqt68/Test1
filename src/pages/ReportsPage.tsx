@@ -1,11 +1,9 @@
 import { useState } from 'react';
 import {
-  FileText,
   Eye,
   Download,
   TrendingUp,
   PieChart,
-  ShieldCheck,
   Calendar,
 } from 'lucide-react';
 import {
@@ -45,60 +43,53 @@ export default function ReportsPage() {
 
   return (
     <div>
-      {/* Header banner */}
-      <section className="bg-primary text-white py-12 sm:py-16">
+      <section className="border-b border-slate-200 bg-white py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-amber-300">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Повна прозорість
-          </span>
-          <h1 className="mt-3 font-heading text-3xl font-extrabold sm:text-4xl">
+          <h1 className="font-heading text-3xl text-slate-900 font-bold sm:text-4xl">
             Фінансова звітність
           </h1>
-          <p className="mt-3 max-w-2xl text-sm text-sky-100 sm:text-base leading-relaxed">
+          <p className="mt-3 max-w-2xl text-sm text-slate-600 sm:text-base leading-relaxed">
             Зведені таблиці надходжень та витрат БФ «Опора» за останні місяці, а також офіційні PDF-звіти з можливістю попереднього перегляду.
           </p>
         </div>
       </section>
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
-        {/* Highlight KPI strip */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <p className="text-xs font-semibold text-slate-500">
               Надійшло за 6 міс.
             </p>
-            <p className="mt-2 font-heading text-2xl font-extrabold text-primary">
+            <p className="mt-2 font-heading text-2xl font-bold text-primary">
               {formatUAH(totals.income)}
             </p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <p className="text-xs font-semibold text-slate-500">
               Пряма допомога
             </p>
-            <p className="mt-2 font-heading text-2xl font-extrabold text-emerald-700">
+            <p className="mt-2 font-heading text-2xl font-bold text-emerald-700">
               {formatUAH(totals.directHelp)}
             </p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <p className="text-xs font-semibold text-slate-500">
               Логістика та евакуація
             </p>
-            <p className="mt-2 font-heading text-2xl font-extrabold text-accent">
+            <p className="mt-2 font-heading text-2xl font-bold text-accent">
               {formatUAH(totals.logistics)}
             </p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <p className="text-xs font-semibold text-slate-500">
               Адмінвитрати (частка)
             </p>
-            <p className="mt-2 font-heading text-2xl font-extrabold text-slate-800">
+            <p className="mt-2 font-heading text-2xl font-bold text-slate-800">
               {((totals.admin / totals.income) * 100).toFixed(1)}%
             </p>
           </div>
         </div>
 
-        {/* Summary table + breakdown */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="lg:col-span-8 rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
             <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-6 py-4">
@@ -115,7 +106,7 @@ export default function ReportsPage() {
 
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <thead className="bg-slate-50 text-left text-xs font-semibold text-slate-500">
                   <tr>
                     <th className="px-5 py-3.5">Місяць</th>
                     <th className="px-4 py-3.5 text-right">Надходження</th>
@@ -173,7 +164,6 @@ export default function ReportsPage() {
             </div>
           </div>
 
-          {/* Expense distribution */}
           <div className="lg:col-span-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="flex items-center gap-2.5 mb-5">
               <PieChart className="h-5 w-5 text-accent" />
@@ -203,13 +193,9 @@ export default function ReportsPage() {
           </div>
         </div>
 
-        {/* PDF reports list */}
         <div>
           <div className="mb-6">
-            <span className="text-xs font-bold uppercase tracking-widest text-accent">
-              Архів звітів
-            </span>
-            <h2 className="mt-1 font-heading text-2xl font-extrabold text-slate-900">
+            <h2 className="mt-1 font-heading text-2xl font-bold text-slate-900">
               PDF-звіти за періодами
             </h2>
           </div>
@@ -221,9 +207,6 @@ export default function ReportsPage() {
                 className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-primary/30 sm:flex-row sm:items-center"
               >
                 <div className="flex items-start gap-4 min-w-0">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 border border-red-100">
-                    <FileText className="h-6 w-6" />
-                  </div>
                   <div className="min-w-0">
                     <span className="inline-block rounded-md bg-primary-soft px-2 py-0.5 text-[11px] font-semibold text-primary">
                       {rep.category}

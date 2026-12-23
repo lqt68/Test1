@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { FileText, Eye, Download, Calendar, FolderOpen } from 'lucide-react';
+import { Eye, Download, Calendar, } from 'lucide-react';
 import { DOCUMENT_CATEGORIES, OFFICIAL_DOCUMENTS } from '../data/mockContent';
 import { useToast } from '../context/ToastContext';
 import DocumentPreviewModal from '../components/ui/DocumentPreviewModal';
@@ -25,24 +25,18 @@ export default function DocumentsPage() {
 
   return (
     <div>
-      {/* Header banner */}
-      <section className="bg-primary text-white py-12 sm:py-16">
+      <section className="border-b border-slate-200 bg-white py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-amber-300">
-            <FolderOpen className="h-3.5 w-3.5" />
-            Правова інформація
-          </span>
-          <h1 className="mt-3 font-heading text-3xl font-extrabold sm:text-4xl">
+          <h1 className="font-heading text-3xl text-slate-900 font-bold sm:text-4xl">
             Наші документи
           </h1>
-          <p className="mt-3 max-w-2xl text-sm text-sky-100 sm:text-base leading-relaxed">
+          <p className="mt-3 max-w-2xl text-sm text-slate-600 sm:text-base leading-relaxed">
             Офіційний каталог статутних, реєстраційних документів, дозволів та листів подяки Благодійного фонду «Опора».
           </p>
         </div>
       </section>
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 sm:py-12">
-        {/* Category filter tabs */}
         <div className="mb-8 flex flex-wrap gap-2">
           {DOCUMENT_CATEGORIES.map((category) => {
             const active = selectedCategory === category;
@@ -75,17 +69,13 @@ export default function DocumentsPage() {
           })}
         </div>
 
-        {/* Documents list */}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {filteredDocs.map((doc) => (
             <div
               key={doc.id}
-              className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:border-primary/30 hover:shadow-md"
+              className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-primary/30"
             >
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 border border-red-100">
-                  <FileText className="h-6 w-6" />
-                </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="inline-block rounded-md bg-primary-soft px-2 py-0.5 text-[11px] font-semibold text-primary">

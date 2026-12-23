@@ -7,7 +7,6 @@ import {
   Inbox,
   Clock,
   CheckCircle2,
-  Star,
   RotateCcw,
   Plus,
   User,
@@ -133,7 +132,6 @@ export default function AdminPage() {
   return (
     <div className="bg-slate-100/70 min-h-[calc(100vh-4.5rem)] py-8 sm:py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
-        {/* Top bar */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <div className="flex items-center gap-2">
@@ -142,7 +140,7 @@ export default function AdminPage() {
                 Презентаційний режим
               </span>
             </div>
-            <h1 className="mt-1.5 font-heading text-2xl font-extrabold text-slate-900 sm:text-3xl">
+            <h1 className="mt-1.5 font-heading text-2xl font-bold text-slate-900 sm:text-3xl">
               Демо адміністративної панелі
             </h1>
             <p className="mt-1 text-sm text-slate-600">
@@ -170,14 +168,13 @@ export default function AdminPage() {
           </div>
         </div>
 
-        {/* 5 KPI cards */}
-        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
             <div className="flex items-center justify-between text-slate-500">
               <span className="text-xs font-semibold">Всього заявок</span>
               <ClipboardList className="h-4.5 w-4.5 text-primary" />
             </div>
-            <p className="mt-2 font-heading text-2xl font-extrabold text-slate-900 sm:text-3xl">
+            <p className="mt-2 font-heading text-2xl font-bold text-slate-900 sm:text-3xl">
               {stats.total}
             </p>
           </div>
@@ -187,7 +184,7 @@ export default function AdminPage() {
               <span className="text-xs font-semibold">Нові</span>
               <Inbox className="h-4.5 w-4.5" />
             </div>
-            <p className="mt-2 font-heading text-2xl font-extrabold text-blue-700 sm:text-3xl">
+            <p className="mt-2 font-heading text-2xl font-bold text-blue-700 sm:text-3xl">
               {stats.isNew}
             </p>
           </div>
@@ -197,7 +194,7 @@ export default function AdminPage() {
               <span className="text-xs font-semibold">В роботі</span>
               <Clock className="h-4.5 w-4.5" />
             </div>
-            <p className="mt-2 font-heading text-2xl font-extrabold text-amber-700 sm:text-3xl">
+            <p className="mt-2 font-heading text-2xl font-bold text-amber-700 sm:text-3xl">
               {stats.inWork}
             </p>
           </div>
@@ -207,27 +204,15 @@ export default function AdminPage() {
               <span className="text-xs font-semibold">Виконано</span>
               <CheckCircle2 className="h-4.5 w-4.5" />
             </div>
-            <p className="mt-2 font-heading text-2xl font-extrabold text-emerald-700 sm:text-3xl">
+            <p className="mt-2 font-heading text-2xl font-bold text-emerald-700 sm:text-3xl">
               {stats.done}
-            </p>
-          </div>
-
-          <div className="col-span-2 sm:col-span-1 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
-            <div className="flex items-center justify-between text-slate-500">
-              <span className="text-xs font-semibold">Середня оцінка</span>
-              <Star className="h-4.5 w-4.5 fill-amber-400 text-amber-400" />
-            </div>
-            <p className="mt-2 font-heading text-2xl font-extrabold text-slate-900 sm:text-3xl">
-              4.8 <span className="text-base font-bold text-slate-400">/ 5</span>
             </p>
           </div>
         </div>
 
-        {/* Filters & Table card */}
         <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
           <div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center">
-              {/* Search */}
               <div className="relative flex-1 max-w-sm">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
@@ -239,7 +224,6 @@ export default function AdminPage() {
                 />
               </div>
 
-              {/* Status filter */}
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
@@ -253,7 +237,6 @@ export default function AdminPage() {
                 ))}
               </select>
 
-              {/* Oblast filter */}
               <select
                 value={oblastFilter}
                 onChange={(e) => setOblastFilter(e.target.value)}
@@ -268,7 +251,6 @@ export default function AdminPage() {
               </select>
             </div>
 
-            {/* Export dropdown */}
             <div className="relative shrink-0">
               <button
                 type="button"
@@ -316,10 +298,9 @@ export default function AdminPage() {
             </div>
           </div>
 
-          {/* Table */}
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+              <thead className="bg-slate-50 text-left text-xs font-semibold text-slate-500 border-b border-slate-200">
                 <tr>
                   <th className="px-4 py-3.5 whitespace-nowrap">Номер</th>
                   <th className="px-4 py-3.5 whitespace-nowrap">Дата</th>
@@ -404,7 +385,6 @@ export default function AdminPage() {
         </div>
       </div>
 
-      {/* Request details modal */}
       <Modal
         isOpen={Boolean(selectedRequest)}
         onClose={() => setSelectedRequestId(null)}
@@ -425,10 +405,9 @@ export default function AdminPage() {
       >
         {selectedRequest && (
           <div className="space-y-6">
-            {/* Quick status & assignee controls */}
             <div className="grid grid-cols-1 gap-4 rounded-2xl border border-primary/20 bg-primary-soft/50 p-4 sm:grid-cols-2">
               <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary">
+                <label className="mb-1.5 block text-xs font-bold text-primary">
                   Статус заявки
                 </label>
                 <select
@@ -445,7 +424,7 @@ export default function AdminPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary">
+                <label className="mb-1.5 block text-xs font-bold text-primary">
                   Відповідальний співробітник
                 </label>
                 <select
@@ -476,10 +455,9 @@ export default function AdminPage() {
               </div>
             </div>
 
-            {/* Info grid */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div className="rounded-xl border border-slate-200 p-4 space-y-2.5">
-                <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <h3 className="flex items-center gap-2 text-xs font-bold text-slate-500">
                   <User className="h-4 w-4 text-primary" />
                   Заявник
                 </h3>
@@ -522,7 +500,7 @@ export default function AdminPage() {
               </div>
 
               <div className="rounded-xl border border-slate-200 p-4 space-y-2.5">
-                <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <h3 className="flex items-center gap-2 text-xs font-bold text-slate-500">
                   <MapPin className="h-4 w-4 text-accent" />
                   Локація та пріоритет
                 </h3>
@@ -547,7 +525,6 @@ export default function AdminPage() {
               </div>
             </div>
 
-            {/* Description */}
             <div className="rounded-xl border border-slate-200 p-4 space-y-3">
               <div className="flex flex-wrap gap-1.5">
                 {selectedRequest.categories.map((cat) => (
@@ -583,9 +560,8 @@ export default function AdminPage() {
               )}
             </div>
 
-            {/* History log */}
             <div className="rounded-xl border border-slate-200 p-4">
-              <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+              <h3 className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-3">
                 <History className="h-4 w-4 text-primary" />
                 Історія змін ({selectedRequest.history.length})
               </h3>

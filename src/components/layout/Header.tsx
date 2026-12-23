@@ -13,6 +13,7 @@ interface NavLinkItem {
 const NAV_LINKS: NavLinkItem[] = [
   { to: '/', label: 'Головна', end: true },
   { to: '/achievements', label: 'Досягнення' },
+  { to: '/news', label: 'Новини' },
   { to: '/reports', label: 'Фінзвітність' },
   { to: '/documents', label: 'Документи' },
   { to: '/contacts', label: 'Контакти' },
@@ -30,9 +31,8 @@ export default function Header() {
     }`;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Brand */}
         <Link
           to="/"
           className="flex items-center gap-2.5 shrink-0 group"
@@ -42,7 +42,7 @@ export default function Header() {
             <HeartHandshake className="h-5.5 w-5.5" />
           </div>
           <div className="leading-tight">
-            <span className="block font-heading text-lg font-extrabold tracking-tight text-primary">
+            <span className="block font-heading text-lg font-bold tracking-tight text-primary">
               {ORG_INFO.shortName}
             </span>
             <span className="hidden sm:block text-[11px] font-medium text-slate-500">
@@ -51,7 +51,6 @@ export default function Header() {
           </div>
         </Link>
 
-        {/* Desktop navigation */}
         <nav className="hidden lg:flex items-center gap-6" aria-label="Основна навігація">
           {NAV_LINKS.map((link) => (
             <NavLink key={link.to} to={link.to} end={link.end} className={navLinkClass}>
@@ -60,7 +59,6 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* Desktop actions */}
         <div className="hidden lg:flex items-center gap-3 shrink-0">
           <Link
             to="/admin"
@@ -77,13 +75,12 @@ export default function Header() {
           </Link>
           <Link
             to="/help"
-            className="inline-flex items-center gap-2 rounded-xl bg-accent px-4.5 py-2.5 text-sm font-bold text-white shadow-sm shadow-accent/25 hover:bg-accent-hover transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 rounded-xl bg-accent px-4.5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-accent-hover transition-colors whitespace-nowrap"
           >
             Звернутися за допомогою
           </Link>
         </div>
 
-        {/* Mobile menu button */}
         <div className="flex items-center gap-2 lg:hidden">
           <Link
             to="/help"
@@ -103,7 +100,6 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile drawer */}
       {mobileOpen && (
         <div className="lg:hidden border-t border-slate-200 bg-white px-4 pb-5 pt-3 shadow-lg">
           <nav className="flex flex-col gap-1" aria-label="Мобільна навігація">

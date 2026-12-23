@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Send, Bot, ArrowRight, CheckCheck, Sparkles } from 'lucide-react';
+import { Send, Bot, ArrowRight, CheckCheck } from 'lucide-react';
 import Modal from './Modal';
 import { ORG_INFO } from '../../data/constants';
 import { useApp } from '../../context/AppContext';
@@ -38,7 +38,6 @@ export default function TelegramBotModal({ isOpen, onClose }: TelegramBotModalPr
     >
       <div className="space-y-4">
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[#E7EFF7]">
-          {/* Bot header */}
           <div className="flex items-center gap-3 bg-[#2481CC] px-4 py-3 text-white">
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20">
               <Bot className="h-5 w-5" />
@@ -47,12 +46,11 @@ export default function TelegramBotModal({ isOpen, onClose }: TelegramBotModalPr
               <p className="text-sm font-bold leading-tight">БФ «Опора» • Помічник</p>
               <p className="text-xs text-sky-100">бот • онлайн</p>
             </div>
-            <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
+            <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-semibold">
               Demo
             </span>
           </div>
 
-          {/* Chat messages */}
           <div className="space-y-3 p-4 text-sm">
             <div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-white p-3.5 shadow-sm text-slate-800">
               <p className="font-semibold text-primary mb-1">Вітаємо у {ORG_INFO.telegramHandle}!</p>
@@ -101,7 +99,6 @@ export default function TelegramBotModal({ isOpen, onClose }: TelegramBotModalPr
               </>
             )}
 
-            {/* Quick reply keyboard */}
             <div className="grid grid-cols-1 gap-2 pt-1">
               <button
                 type="button"
@@ -135,7 +132,6 @@ export default function TelegramBotModal({ isOpen, onClose }: TelegramBotModalPr
         </div>
 
         <div className="flex items-start gap-2.5 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900">
-          <Sparkles className="h-4 w-4 shrink-0 mt-0.5 text-amber-600" />
           <p>
             У презентаційному режимі інтеграція з реальним Telegram API вимкнена. Ви можете протестувати повний цикл подачі заявки прямо на сайті.
           </p>

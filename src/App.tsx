@@ -6,7 +6,9 @@ import AchievementsPage from './pages/AchievementsPage';
 import ReportsPage from './pages/ReportsPage';
 import DocumentsPage from './pages/DocumentsPage';
 import ContactsPage from './pages/ContactsPage';
-import FeedbackPage from './pages/FeedbackPage';
+import NewsPage from './pages/NewsPage';
+import NewsItemPage from './pages/NewsItemPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import AdminPage from './pages/AdminPage';
 
 export default function App() {
@@ -19,7 +21,10 @@ export default function App() {
         <Route path="reports" element={<ReportsPage />} />
         <Route path="documents" element={<DocumentsPage />} />
         <Route path="contacts" element={<ContactsPage />} />
-        <Route path="feedback" element={<FeedbackPage />} />
+        <Route path="feedback" element={<Navigate to="/contacts" replace />} />
+        <Route path="news" element={<NewsPage />} />
+        <Route path="news/:id" element={<NewsItemPage />} />
+        <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="admin" element={<AdminPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

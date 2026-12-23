@@ -43,7 +43,7 @@ export default function Modal({
       aria-label={title}
     >
       <div
-        className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-slate-900/60 transition-opacity"
         onClick={onClose}
       />
       <div

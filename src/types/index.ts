@@ -125,8 +125,6 @@ export interface OrgInfo {
   telegramHandle: string;
   telegramUrl: string;
   edrpou: string;
-  bankName: string;
-  iban: string;
   socials: {
     facebook: string;
     instagram: string;

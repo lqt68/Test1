@@ -37,9 +37,6 @@ interface AppContextValue {
   updateRequestAssignee: (id: number, assignee: StaffMember) => void;
   submitFeedback: (data: FeedbackFormData) => number;
   resetDemoData: () => void;
-  isPrivacyOpen: boolean;
-  openPrivacy: () => void;
-  closePrivacy: () => void;
   isTelegramOpen: boolean;
   openTelegram: () => void;
   closeTelegram: () => void;
@@ -66,7 +63,6 @@ function getInitialState(): PersistedState {
       }
     }
   } catch {
-    // ignore storage parse error
   }
   return {
     requests: MOCK_REQUESTS,
@@ -84,8 +80,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [nextRequestNumber, setNextRequestNumber] = useState<number>(initial.nextRequestNumber);
   const [nextFeedbackNumber, setNextFeedbackNumber] = useState<number>(initial.nextFeedbackNumber);
   const [bannerDismissed, setBannerDismissed] = useState<boolean>(initial.bannerDismissed);
-
-  const [isPrivacyOpen, setIsPrivacyOpen] = useState<boolean>(false);
   const [isTelegramOpen, setIsTelegramOpen] = useState<boolean>(false);
 
   useEffect(() => {
@@ -98,7 +92,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
-      // ignore storage quota errors
     }
   }, [requests, nextRequestNumber, nextFeedbackNumber, bannerDismissed]);
 
@@ -212,7 +205,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch {
-      // ignore
     }
   }, []);
 
@@ -235,9 +227,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
         updateRequestAssignee,
         submitFeedback,
         resetDemoData,
-        isPrivacyOpen,
-        openPrivacy: () => setIsPrivacyOpen(true),
-        closePrivacy: () => setIsPrivacyOpen(false),
         isTelegramOpen,
         openTelegram: () => setIsTelegramOpen(true),
         closeTelegram: () => setIsTelegramOpen(false),
